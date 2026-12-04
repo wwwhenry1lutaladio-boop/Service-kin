@@ -217,6 +217,8 @@ const SUPABASE_URL='https://ikhjunfdqjnhonxisjeh.supabase.co';
 const SUPABASE_KEY='sb_publishable_afY2FCUMd8FevvoqJv9Jrg_AvGeY0hE';
 const STORE_KEY='serviceKinConfiance_v1';
 const MAP_KEY='serviceKinConfiance_cloud_map_v1';
+const CLOUD_OWNER_KEY='serviceKinConfiance_cloud_owner_v1';
+const LOCAL_BACKUP_PREFIX='serviceKinConfiance_local_backup_v1_';
 const BUCKET='confiance-documents';
 const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
@@ -225,17 +227,69 @@ const id=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.
 const money=(v,c)=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(Number(v)||0)+' '+c;
 const formatDate=v=>{if(!v)return'Non précisée';const a=String(v).slice(0,10).split('-');return a.length===3?a[2]+'/'+a[1]+'/'+a[0]:v};
 const clamp=v=>Math.max(0,Math.min(100,Number(v)||0));
+const emptyState=()=>({projects:[],journal:[],expenses:[],photos:[],milestones:[],documents:[]});
+function normalizeState(p){
+ return{
+  projects:Array.isArray(p?.projects)?p.projects:[],
+  journal:Array.isArray(p?.journal)?p.journal:[],
+  expenses:Array.isArray(p?.expenses)?p.expenses:[],
+  photos:Array.isArray(p?.photos)?p.photos:[],
+  milestones:Array.isArray(p?.milestones)?p.milestones:[],
+  documents:Array.isArray(p?.documents)?p.documents:[]
+ };
+}
 let db=null,user=null,organisation=null,cloudReady=false,cloudBusy=false;
 let state=loadState(),selectedProject=state.projects[0]?.id||null,currentView='dashboard',previewPhotoId=null;
 let cloudMap=loadMap();
 
 function loadState(){
- try{const p=JSON.parse(localStorage.getItem(STORE_KEY)||'{}');return{projects:Array.isArray(p.projects)?p.projects:[],journal:Array.isArray(p.journal)?p.journal:[],expenses:Array.isArray(p.expenses)?p.expenses:[],photos:Array.isArray(p.photos)?p.photos:[],milestones:Array.isArray(p.milestones)?p.milestones:[],documents:Array.isArray(p.documents)?p.documents:[]}}
- catch(e){console.error('Données locales illisibles',e);return{projects:[],journal:[],expenses:[],photos:[],milestones:[],documents:[]}}
+ try{return normalizeState(JSON.parse(localStorage.getItem(STORE_KEY)||'{}'))}
+ catch(e){console.error('Données locales illisibles',e);return emptyState()}
 }
 function loadMap(){try{return JSON.parse(localStorage.getItem(MAP_KEY)||'{}')}catch(e){return{}}}
 function saveMap(){localStorage.setItem(MAP_KEY,JSON.stringify(cloudMap))}
-function saveLocal(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));return true}catch(e){toast('Stockage local plein. Les fichiers sont conservés dans le cloud si vous êtes connecté.');return false}}
+function saveLocal(){
+ try{localStorage.setItem(STORE_KEY,JSON.stringify(state));return true}
+ catch(e){console.error('Impossible de sauvegarder localement',e);toast('Stockage local plein. Les données cloud ne sont pas affectées si elles ont déjà été enregistrées.');return false}
+}
+function hasAnyData(p){
+ return ['projects','journal','expenses','photos','milestones','documents'].some(k=>Array.isArray(p?.[k])&&p[k].length>0);
+}
+function backupKey(orgId){return LOCAL_BACKUP_PREFIX+String(orgId)}
+function readLocalBackup(orgId){
+ if(!orgId)return null;
+ try{
+  const raw=localStorage.getItem(backupKey(orgId));
+  if(!raw)return null;
+  const parsed=JSON.parse(raw);
+  return normalizeState(parsed.state||parsed);
+ }catch(e){console.error('Copie locale de migration illisible',e);return null}
+}
+/* Préserve l'ancien état local AVANT que le chargement cloud ne le remplace.
+   Une copie déjà créée n'est jamais écrasée automatiquement. */
+function preserveLocalBackup(orgId){
+ if(!orgId)return false;
+ const key=backupKey(orgId);
+ if(localStorage.getItem(key))return true;
+ /* Si STORE_KEY appartient déjà à un cache cloud, ne pas le présenter comme données locales. */
+ if(localStorage.getItem(CLOUD_OWNER_KEY))return false;
+ try{
+  const raw=localStorage.getItem(STORE_KEY);
+  if(!raw)return false;
+  const previous=normalizeState(JSON.parse(raw));
+  if(!hasAnyData(previous))return false;
+  localStorage.setItem(key,JSON.stringify({version:1,createdAt:new Date().toISOString(),state:previous}));
+  return true;
+ }catch(e){
+  console.error('Impossible de préserver la copie locale',e);
+  toast('Attention : la copie de sécurité locale n’a pas pu être créée. Ne poursuivez pas la migration.');
+  return false;
+ }
+}
+function localBackupHasData(orgId){
+ const backup=readLocalBackup(orgId);
+ return !!backup&&hasAnyData(backup);
+}
 function toast(m){const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.style.display='none',3500)}
 function setBusy(v){cloudBusy=v;document.querySelectorAll('button').forEach(b=>{if(b.dataset.busyLock==='1')b.disabled=v})}
 function project(pid){return state.projects.find(p=>p.id===pid)}
@@ -262,6 +316,10 @@ async function refreshCloud(){
  if(oe)throw oe;
  if(!org)throw new Error('Organisation introuvable ou accès non autorisé.');
  organisation=org;cloudReady=true;
+
+ /* IMPORTANT : sauvegarde de l'état local avant de charger les données du cloud. */
+ preserveLocalBackup(org.id);
+
  const tables=await Promise.all([
  db.from('confiance_chantiers').select('*').eq('organisation_id',org.id).order('created_at',{ascending:false}),
  db.from('confiance_journal').select('*').eq('organisation_id',org.id).order('date_journal',{ascending:false}),
@@ -277,17 +335,26 @@ async function refreshCloud(){
  const cloudMilestones=ms.map(x=>({id:x.id,projectId:x.chantier_id,title:x.titre,description:x.description||'',start:x.date_debut_prevue||'',end:x.date_fin_prevue||'',status:x.statut,progress:Number(x.avancement)||0}));
  const cloudPhotos=[],cloudDocs=[];
  for(const d of ds){
-  const {data:signed}=await db.storage.from(BUCKET).createSignedUrl(d.chemin_fichier,3600);
+  const {data:signed,error:signedError}=await db.storage.from(BUCKET).createSignedUrl(d.chemin_fichier,3600);
+  if(signedError)console.warn('Lien temporaire non créé pour',d.nom_fichier,signedError);
   const item={id:d.id,projectId:d.chantier_id,date:d.date_document,caption:d.legende||d.nom_fichier,name:d.nom_fichier,path:d.chemin_fichier,mime:d.type_mime||'',size:d.taille_octets||0,url:signed?.signedUrl||''};
   if((d.type_mime||'').startsWith('image/'))cloudPhotos.push({...item,data:item.url});
   else cloudDocs.push(item);
  }
  state={projects:cloudProjects,journal:cloudJournal,expenses:cloudFinance,photos:cloudPhotos,milestones:cloudMilestones,documents:cloudDocs};
  if(!project(selectedProject))selectedProject=state.projects[0]?.id||null;
- saveLocal();showAccount();refresh();
- if(!localStorage.getItem('serviceKinConfiance_imported_'+org.id)&&loadState().projects.length===0&&localBackupHasData())showMigration(true);
+
+ /* Marque le contenu localStorage comme cache de cette organisation. */
+ localStorage.setItem(CLOUD_OWNER_KEY,org.id);
+ saveLocal();
+ showAccount();
+ refresh();
+
+ /* La migration consulte désormais la copie indépendante, jamais le cache cloud. */
+ const imported=localStorage.getItem('serviceKinConfiance_imported_'+org.id);
+ if(!imported&&ps.length===0&&localBackupHasData(org.id))showMigration(true);
+ else showMigration(false);
 }
-function localBackupHasData(){try{const p=JSON.parse(localStorage.getItem(STORE_KEY)||'{}');return(p.projects||[]).length>0}catch(e){return false}}
 function showAccount(){
  $('authForm').classList.toggle('hidden',!!user);
  $('signedInBox').classList.toggle('hidden',!user);
@@ -303,9 +370,7 @@ function showAccount(){
   $('modeNotice').textContent='Mode local : les données restent dans le navigateur de cet appareil. Connectez-vous pour activer la sauvegarde cloud.';
  }
 }
-function showMigration(show){
- $('migrationBox').classList.toggle('hidden',!show);
-}
+function showMigration(show){$('migrationBox').classList.toggle('hidden',!show)}
 async function login(){
  const email=$('authEmail').value.trim(),password=$('authPassword').value;
  if(!email||!password){toast('Saisissez votre e-mail et votre mot de passe.');return}
@@ -321,9 +386,27 @@ async function signup(){
  catch(e){toast(cloudError(e))}
  finally{setBusy(false)}
 }
+/* Restaure une copie locale distincte du cache cloud lors de la déconnexion. */
+function clearCloudSessionState(previousOrgId){
+ organisation=null;cloudReady=false;
+ if(previousOrgId){
+  const backup=readLocalBackup(previousOrgId);
+  state=backup||emptyState();
+  localStorage.removeItem(CLOUD_OWNER_KEY);
+  selectedProject=state.projects[0]?.id||null;
+  saveLocal();
+  refresh();
+ }
+ showAccount();
+}
 async function logout(){
- try{const {error}=await db.auth.signOut();if(error)throw error;user=null;organisation=null;cloudReady=false;state=loadState();selectedProject=state.projects[0]?.id||null;showAccount();refresh();toast('Déconnexion effectuée. Les données locales restent sur cet appareil.')}
- catch(e){toast(cloudError(e))}
+ const previousOrgId=organisation?.id||null;
+ try{
+  const {error}=await db.auth.signOut();if(error)throw error;
+  user=null;
+  clearCloudSessionState(previousOrgId);
+  toast('Déconnexion effectuée. Les données locales sauvegardées restent sur cet appareil.');
+ }catch(e){toast(cloudError(e))}
 }
 async function resetPassword(){
  const email=$('authEmail').value.trim();if(!email){toast('Saisissez d’abord votre adresse e-mail.');return}
@@ -338,7 +421,7 @@ async function createOrganisation(){
  finally{setBusy(false)}
 }
 
-/* Import initial : les identifiants générés sont mémorisés pour permettre une reprise sans doublons. */
+/* Import initial : identifiants stables, reprise possible et copie locale conservée. */
 function mappedId(kind,localId){
  const key=kind+':'+localId;
  if(!cloudMap[key]){cloudMap[key]=id();saveMap()}
@@ -346,12 +429,12 @@ function mappedId(kind,localId){
 }
 async function importLocalData(){
  if(!cloudReady||!organisation)return;
- const backup=loadState();
- if(!backup.projects.length){toast('Aucun ancien chantier à importer.');return}
+ const backup=readLocalBackup(organisation.id);
+ if(!backup||!backup.projects.length){toast('Aucun ancien chantier à importer dans la copie de sécurité.');return}
  const {count,error}=await db.from('confiance_chantiers').select('id',{count:'exact',head:true}).eq('organisation_id',organisation.id);
  if(error){toast(cloudError(error));return}
  if(count>0){toast('L’espace cloud contient déjà des chantiers. Import automatique bloqué pour éviter les doublons.');showMigration(false);return}
- if(!confirm('Importer les anciennes données locales dans cette organisation ? Les données locales ne seront pas supprimées.'))return;
+ if(!confirm('Importer les anciennes données locales dans cette organisation ? La copie locale de sécurité ne sera pas supprimée.'))return;
  const btn=$('importLocalBtn');btn.disabled=true;btn.textContent='Importation…';
  try{
   const projectIds={};
@@ -361,29 +444,60 @@ async function importLocalData(){
    const {error}=await db.from('confiance_chantiers').upsert(payload,{onConflict:'id'});if(error)throw error;
   }
   for(const j of backup.journal){
+   if(!projectIds[j.projectId])continue;
    const payload={id:mappedId('j',j.id),organisation_id:organisation.id,chantier_id:projectIds[j.projectId],date_journal:j.date||today(),meteo:j.weather||null,activites:j.activities||'(sans description)',ouvriers:j.workers||null,materiaux:j.materials||null,problemes:j.issues||null,observations:j.observations||null};
    const {error}=await db.from('confiance_journal').upsert(payload,{onConflict:'id'});if(error)throw error;
   }
   for(const f of backup.expenses){
+   if(!projectIds[f.projectId])continue;
    const payload={id:mappedId('f',f.id),organisation_id:organisation.id,chantier_id:projectIds[f.projectId],type_mouvement:f.type==='recette'?'recette':'depense',date_operation:f.date||today(),categorie:f.category||null,designation:f.label||'Mouvement financier',montant:Number(f.amount)||0,devise:f.currency||'USD',note:f.note||null,mode_paiement:f.payment||null,reference_piece:f.reference||null};
    const {error}=await db.from('confiance_mouvements_financiers').upsert(payload,{onConflict:'id'});if(error)throw error;
   }
   for(const m of (backup.milestones||[])){
+   if(!projectIds[m.projectId])continue;
    const payload={id:mappedId('m',m.id),organisation_id:organisation.id,chantier_id:projectIds[m.projectId],titre:m.title,description:m.description||null,date_debut_prevue:m.start||null,date_fin_prevue:m.end||null,statut:m.status||'a_faire',avancement:clamp(m.progress)};
    const {error}=await db.from('confiance_etapes').upsert(payload,{onConflict:'id'});if(error)throw error;
   }
-  for(const ph of backup.photos){
-   if(!projectIds[ph.projectId]||!ph.data)continue;
-   const did=mappedId('d',ph.id),path=organisation.id+'/'+projectIds[ph.projectId]+'/'+did+'.jpg';
-   const blob=await(await fetch(ph.data)).blob();
-   const {error:up}=await db.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg',upsert:true});if(up)throw up;
-   const payload={id:did,organisation_id:organisation.id,chantier_id:projectIds[ph.projectId],nom_fichier:(ph.caption||'photo')+'.jpg',chemin_fichier:path,type_mime:'image/jpeg',taille_octets:blob.size,legende:ph.caption||null,date_document:ph.date||today()};
+
+  /* Photos et documents locaux disposant réellement de données binaires. */
+  const localFiles=[
+   ...(backup.photos||[]).map(x=>({...x,_isPhoto:true})),
+   ...(backup.documents||[]).map(x=>({...x,_isPhoto:false}))
+  ];
+  let filesImported=0,filesSkipped=0;
+  for(const file of localFiles){
+   if(!projectIds[file.projectId]||!file.data){filesSkipped++;continue}
+   const did=mappedId('d',file.id);
+   const blob=await(await fetch(file.data)).blob();
+   const mime=blob.type||file.mime||(file._isPhoto?'image/jpeg':'application/octet-stream');
+   const originalName=file.name||((file.caption||'document')+(mime==='image/jpeg'?'.jpg':''));
+   const ext=(mime==='image/jpeg'?'jpg':(originalName.split('.').pop()||'bin').replace(/[^a-z0-9]/gi,''));
+   const path=organisation.id+'/'+projectIds[file.projectId]+'/'+did+'.'+ext;
+   const {error:up}=await db.storage.from(BUCKET).upload(path,blob,{contentType:mime,upsert:true});if(up)throw up;
+   const payload={
+    id:did,
+    organisation_id:organisation.id,
+    chantier_id:projectIds[file.projectId],
+    nom_fichier:originalName,
+    chemin_fichier:path,
+    type_mime:mime,
+    taille_octets:blob.size,
+    legende:file.caption||null,
+    date_document:file.date||today()
+   };
    const {error}=await db.from('confiance_documents').upsert(payload,{onConflict:'id'});if(error)throw error;
+   filesImported++;
   }
   localStorage.setItem('serviceKinConfiance_imported_'+organisation.id,'1');
-  await refreshCloud();showMigration(false);toast('Importation terminée. Vos anciennes données locales sont toujours conservées.');
- }catch(e){toast('Import interrompu : '+cloudError(e)+'. Vous pouvez réessayer, les identifiants d’import sont conservés.')}
- finally{btn.disabled=false;btn.textContent='Importer mes anciennes données'}
+  await refreshCloud();
+  showMigration(false);
+  toast('Importation terminée. '+filesImported+' fichier(s) importé(s). La copie locale reste conservée.'+(filesSkipped?' '+filesSkipped+' fichier(s) sans données binaires ignoré(s).':''));
+ }catch(e){
+  toast('Import interrompu : '+cloudError(e)+'. Vous pouvez réessayer ; les identifiants d’import sont conservés.');
+ }finally{
+  btn.disabled=false;
+  btn.textContent='Importer mes anciennes données';
+ }
 }
 
 /* Rendu général */
@@ -637,9 +751,13 @@ async function init(){
   user=data.session?.user||null;
   if(user){await refreshCloud()}else showAccount();
   db.auth.onAuthStateChange((event,session)=>{
+   const previousOrgId=organisation?.id||null;
    user=session?.user||null;
-   if(user){setTimeout(()=>refreshCloud().catch(e=>{$('cloudMessage').textContent=cloudError(e);toast(cloudError(e))}),0)}
-   else{organisation=null;cloudReady=false;showAccount()}
+   if(user){
+    setTimeout(()=>refreshCloud().catch(e=>{$('cloudMessage').textContent=cloudError(e);toast(cloudError(e))}),0);
+   }else{
+    clearCloudSessionState(previousOrgId);
+   }
   });
  }catch(e){$('cloudMessage').textContent='Connexion cloud indisponible : '+cloudError(e);showAccount()}
 }
