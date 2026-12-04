@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -55,8 +56,8 @@ header h1 span{color:var(--gold)}
 header p{margin:7px 0 0;color:#d2e1f2;font-size:14px;line-height:1.5}
 .header-tag{
  display:inline-block;margin-top:20px;padding:8px 12px;
- border:1px solid #ffffff40;border-radius:30px;background:#ffffff12;
- color:#fff;font-size:12px
+ border:1px solid #ffffff40;border-radius:30px;
+ background:#ffffff12;color:#fff;font-size:12px
 }
 .home-link{
  display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -89,14 +90,14 @@ h3{color:var(--navy);font-size:17px}
 .profile-banner p{color:#d4e4f5;margin:0;font-size:14px}
 .profile-avatar{
  width:48px;height:48px;display:grid;place-items:center;
- background:#ffffff1c;border:1px solid #ffffff35;border-radius:14px;
- font-size:24px;margin-bottom:13px
+ background:#ffffff1c;border:1px solid #ffffff35;
+ border-radius:14px;font-size:24px;margin-bottom:13px
 }
 .status{
  display:inline-block;padding:7px 11px;border-radius:30px;
  font-size:12px;font-weight:800;background:#e9edf0;margin:5px 0
 }
-.status.approuve,.status.approuvee,.status.autorisee,.status.valide{
+.status.approuve,.status.approuvee,.status.autorisee,.status.actif,.status.valide{
  background:#d9f5e3;color:#176536
 }
 .status.en_attente{background:#fff1ce;color:#805900}
@@ -122,32 +123,34 @@ h3{color:var(--navy);font-size:17px}
  display:inline-grid;place-items:center;width:38px;height:38px;
  background:#fff3d3;border-radius:12px;margin-right:8px;vertical-align:middle
 }
-.plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}
 .plan-card{
  border:1px solid var(--line);border-radius:14px;padding:17px;
- background:#fbfcfe;display:flex;flex-direction:column;gap:9px
+ background:#fbfcfe;display:flex;flex-direction:column;gap:10px
 }
-.plan-card.featured{border:2px solid var(--gold);background:#fffaf0}
 .plan-card h3{margin:0}
-.plan-price{font-size:25px;font-weight:900;color:var(--navy)}
-.plan-price small{font-size:12px;font-weight:500;color:var(--muted)}
-.plan-card ul{padding-left:18px;margin:4px 0 10px;font-size:13px;line-height:1.8;flex:1}
-.plan-card button{margin-top:auto}
+.plan-price{color:var(--blue);font-size:25px;font-weight:900}
+.plan-price small{font-size:12px;font-weight:normal;color:var(--muted)}
+.plan-card ul{padding-left:19px;margin:0;color:var(--muted);font-size:13px;line-height:1.8;flex:1}
+.plan-card button{margin-top:8px}
+.plan-card.recommande{border:2px solid var(--gold);background:#fffaf0}
+.plan-card.plan-actif{border:2px solid var(--green)}
 .subscription-summary{
- background:#f7f9fc;border:1px solid var(--line);
- border-radius:13px;padding:16px;margin:14px 0
+ padding:16px;border-radius:12px;background:#f2f6fb;
+ border:1px solid var(--line);margin:15px 0;font-size:14px;line-height:1.8
 }
-.payment-item{
- padding:14px;background:#f7f9fc;border:1px solid var(--line);
- border-radius:12px;margin:10px 0;font-size:13px;line-height:1.7
+.payment-warning{
+ background:#fff7e5;color:#76520a;border:1px solid #f4dfaa;
+ padding:13px;border-radius:11px;font-size:13px;line-height:1.6;margin:14px 0
 }
-.payment-item strong{color:var(--navy)}
+.payment-history{
+ padding:14px;border:1px solid var(--line);border-radius:12px;
+ margin:10px 0;background:#fafbfd;font-size:13px;line-height:1.7
+}
 footer{background:var(--navy);color:white;padding:25px 15px;text-align:center;font-size:13px}
 footer strong{color:var(--gold)}
 footer p{color:#b9cbe0}
-@media(max-width:700px){
- .plans-grid{grid-template-columns:1fr}
-}
+@media(max-width:700px){.plans{grid-template-columns:1fr}}
 @media(max-width:600px){
  main{padding:12px 10px 35px}
  header{padding:21px 18px;border-radius:15px}
@@ -163,7 +166,6 @@ footer p{color:#b9cbe0}
 
 <body>
 <main>
-
 <header>
  <div class="brand">
   <div class="logo">⌂</div>
@@ -182,12 +184,10 @@ footer p{color:#b9cbe0}
   <h2>Accédez à votre espace</h2>
   <p class="muted">Connectez-vous pour gérer votre activité ou créez votre compte professionnel.</p>
  </div>
-
  <div class="tabs" id="authTabs">
   <button type="button" id="tabConnexion" onclick="afficherFormulaire('connexion')">Connexion</button>
   <button type="button" id="tabInscription" class="secondary" onclick="afficherFormulaire('inscription')">Créer un compte</button>
  </div>
-
  <div id="formConnexion">
   <h2>Connexion professionnelle</h2>
   <input id="emailConnexion" type="email" autocomplete="email" placeholder="Adresse e-mail">
@@ -195,7 +195,6 @@ footer p{color:#b9cbe0}
   <button id="btnConnexion" type="button" onclick="connecter()">Se connecter →</button>
   <button type="button" class="text-button" onclick="demanderReinitialisation()">Mot de passe oublié ?</button>
  </div>
-
  <div id="formInscription" class="hidden">
   <h2>Créer mon compte professionnel</h2>
   <p class="muted">Votre profil sera vérifié par l'administrateur avant sa publication.</p>
@@ -208,7 +207,6 @@ footer p{color:#b9cbe0}
   <input id="insPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Mot de passe (8 caractères minimum)">
   <button id="btnInscription" type="button" onclick="inscrire()">Créer mon compte</button>
  </div>
-
  <div id="formReinitialisation" class="hidden">
   <h2>Nouveau mot de passe</h2>
   <p class="muted">Choisis un nouveau mot de passe pour ton compte SERVICE KIN.</p>
@@ -216,12 +214,10 @@ footer p{color:#b9cbe0}
   <input id="confirmationPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Confirmer le nouveau mot de passe">
   <button id="btnNouveauPassword" type="button" onclick="enregistrerNouveauMotDePasse()">Enregistrer le nouveau mot de passe</button>
  </div>
-
  <div id="authMessage" aria-live="polite"></div>
 </section>
 
 <section id="espace" class="hidden">
-
  <div class="card">
   <div class="profile-banner">
    <div class="profile-avatar">👤</div>
@@ -229,11 +225,9 @@ footer p{color:#b9cbe0}
    <h2 id="nomProfessionnel">Mon profil professionnel</h2>
    <p>Gérez votre présence sur SERVICE KIN.</p>
   </div>
-
   <h2><span class="section-icon">🪪</span>Mon profil professionnel</h2>
   <p>Statut du compte : <span id="statutProfessionnel" class="status"></span></p>
   <div id="messageStatut" class="message info"></div>
-
   <div id="editionProfil" class="hidden">
    <div class="section-top">
     <h3>Modifier mes informations</h3>
@@ -249,94 +243,69 @@ footer p{color:#b9cbe0}
   </div>
  </div>
 
- <!-- ABONNEMENTS SERVICE KIN -->
  <div id="zoneAbonnement" class="card">
   <div class="section-top">
    <div class="section-kicker">Développez votre visibilité</div>
    <h2><span class="section-icon">⭐</span>Mon abonnement SERVICE KIN</h2>
    <p class="muted">Choisissez le forfait adapté à votre activité professionnelle.</p>
   </div>
+  <div id="resumeAbonnement" class="subscription-summary">Chargement de votre abonnement...</div>
 
-  <div id="resumeAbonnement" class="subscription-summary">
-   Chargement de votre abonnement...
-  </div>
-
-  <div class="plans-grid">
-   <div class="plan-card">
-    <h3>Gratuit</h3>
-    <div class="plan-price">0 $</div>
-    <p class="muted">Pour commencer sur SERVICE KIN.</p>
+  <div class="plans">
+   <div class="plan-card" id="carteGratuit">
+    <h3>Gratuit</h3><div class="plan-price">0 $</div>
     <ul>
-     <li>Profil professionnel</li>
-     <li>Jusqu'à 4 photos</li>
-     <li>Publication après approbation</li>
+     <li>Inscription gratuite</li><li>Profil après approbation</li><li>Jusqu'à 4 photos</li>
     </ul>
-    <button type="button" class="secondary" disabled>Forfait de base</button>
+    <button type="button" class="secondary" onclick="choisirPlan('gratuit')">Forfait gratuit</button>
    </div>
-
-   <div class="plan-card featured">
-    <h3>Premium Pro</h3>
-    <div class="plan-price">5 $ <small>/ 30 jours</small></div>
-    <p class="muted">Pour développer votre visibilité.</p>
+   <div class="plan-card recommande" id="cartePremiumPro">
+    <h3>Premium Pro</h3><div class="plan-price">5 $ <small>/ 30 jours</small></div>
     <ul>
-     <li>Meilleure visibilité dans la recherche</li>
-     <li>Badge Premium Pro</li>
-     <li>Jusqu'à 10 photos</li>
-     <li>Mise en avant du profil</li>
+     <li>Jusqu'à 10 photos</li><li>Badge Premium Pro</li>
+     <li>Meilleure visibilité dans la recherche</li><li>Mise en avant du profil</li>
     </ul>
-    <button type="button" onclick="choisirForfait('premium_pro')">Choisir Premium Pro</button>
+    <button type="button" onclick="choisirPlan('premium_pro')">Choisir Premium Pro</button>
    </div>
-
-   <div class="plan-card">
-    <h3>Premium Pro Plus</h3>
-    <div class="plan-price">10 $ <small>/ 30 jours</small></div>
-    <p class="muted">Pour une visibilité renforcée.</p>
+   <div class="plan-card" id="cartePremiumPlus">
+    <h3>Premium Pro Plus</h3><div class="plan-price">10 $ <small>/ 30 jours</small></div>
     <ul>
-     <li>Visibilité prioritaire</li>
-     <li>Badge Premium Pro Plus</li>
-     <li>Jusqu'à 20 photos</li>
-     <li>Mise en avant renforcée</li>
-     <li>Espaces promotionnels prioritaires</li>
+     <li>Jusqu'à 20 photos</li><li>Badge Premium Pro Plus</li>
+     <li>Visibilité prioritaire</li><li>Mise en avant renforcée</li>
+     <li>Espaces promotionnels prévus par la plateforme</li>
     </ul>
-    <button type="button" class="primary" onclick="choisirForfait('premium_pro_plus')">Choisir Premium Pro Plus</button>
+    <button type="button" onclick="choisirPlan('premium_pro_plus')">Choisir Premium Pro Plus</button>
    </div>
   </div>
 
-  <div id="formulairePaiement" class="hidden" style="margin-top:25px">
+  <div id="formulairePaiement" class="hidden">
    <div class="section-top">
-    <h3>Demande de paiement</h3>
-    <p class="muted">Sélectionnez votre opérateur Mobile Money et indiquez la référence de votre transaction.</p>
+    <h3 id="titrePaiement">Demande de paiement</h3>
+    <p class="muted">Sélectionnez l'opérateur utilisé et saisissez la référence de la transaction.</p>
    </div>
-
-   <div id="resumeForfaitChoisi" class="message info"></div>
-
-   <label for="operateurPaiement"><strong>Opérateur Mobile Money</strong></label>
+   <div class="payment-warning">
+    Cette page enregistre une demande de paiement. Elle ne déclenche pas automatiquement un paiement sur votre téléphone. Effectuez le paiement par le canal officiel communiqué par SERVICE KIN, puis indiquez sa référence. Votre forfait sera activé après vérification par l'administrateur.
+   </div>
+   <label for="operateurPaiement">Opérateur Mobile Money</label>
    <select id="operateurPaiement">
-    <option value="">Choisir un opérateur</option>
     <option value="mpesa">M-Pesa (Vodacom)</option>
     <option value="airtel_money">Airtel Money</option>
     <option value="orange_money">Orange Money</option>
    </select>
-
-   <label for="referencePaiement"><strong>Référence de la transaction</strong></label>
-   <input id="referencePaiement" type="text" maxlength="100" placeholder="Saisir la référence reçue après paiement">
-
-   <p class="muted">
-    Cette demande sera transmise à l'administrateur pour vérification.
-    N'indique jamais ton code PIN Mobile Money ni ton mot de passe.
-    Ce formulaire n'effectue pas encore de paiement automatique.
-   </p>
-
+   <label for="telephonePaiement">Votre numéro de téléphone (indicatif +243, si nécessaire)</label>
+   <input id="telephonePaiement" type="tel" maxlength="30" placeholder="Ex. : 0812345678">
+   <label for="referencePaiement">Référence de transaction Mobile Money</label>
+   <input id="referencePaiement" type="text" maxlength="120" placeholder="Référence reçue après paiement">
    <button id="btnSoumettrePaiement" type="button" onclick="soumettrePaiement()">Envoyer ma demande de validation</button>
    <button type="button" class="text-button" onclick="annulerPaiement()">Annuler</button>
-   <div id="messagePaiement" aria-live="polite"></div>
+   <p id="paiementMessage" aria-live="polite"></p>
   </div>
 
   <div class="section-top" style="margin-top:25px">
    <h3>Historique de mes paiements</h3>
-   <p class="muted">Consultez les demandes de paiement et leur état de validation.</p>
+   <p class="muted">Consultez l'état de vos demandes de paiement.</p>
   </div>
-  <button type="button" class="secondary" onclick="chargerPaiements()">↻ Actualiser l'historique</button>
+  <button type="button" class="secondary" onclick="chargerHistoriquePaiements()">↻ Actualiser l'historique</button>
   <div id="historiquePaiements"></div>
  </div>
 
@@ -347,7 +316,7 @@ footer p{color:#b9cbe0}
    <p class="muted">Présentez vos travaux aux futurs clients avec des photos de qualité.</p>
   </div>
   <p id="compteur"></p>
-  <p id="texteQuotaPhotos" class="muted">Formats acceptés : JPG, PNG et WEBP. Maximum 5 Mo par photo.</p>
+  <p class="muted">Formats acceptés : JPG, PNG et WEBP. Maximum 5 Mo par photo. Le nombre autorisé dépend de votre forfait actif.</p>
   <input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
   <textarea id="description" maxlength="500" placeholder="Décrivez vos réalisations"></textarea>
   <button id="btnEnvoi" type="button" onclick="envoyerPhotos()">Envoyer mes photos</button>
@@ -368,7 +337,6 @@ footer p{color:#b9cbe0}
  <div class="card">
   <button type="button" class="danger" onclick="deconnecter()">↪ Se déconnecter</button>
  </div>
-
 </section>
 </main>
 
@@ -379,12 +347,10 @@ footer p{color:#b9cbe0}
 </footer>
 
 <script>
-/* CONFIGURATION SUPABASE */
+/* CONFIGURATION ORIGINALE FOURNIE */
 const SUPABASE_URL = "https://ikhjunfdqjnhonxisjeh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_afY2FCUMd8FevvoqJ9v9Jrg_AvGeY0hE";
-
-/* URL CORRECTE DE L'ESPACE PROFESSIONNEL */
-const URL_ESPACE = "https://wwwhenry1lututaladio-boop.github.io/Service-kin/espace-professionnel.html";
+const URL_ESPACE = "https://wwwhenry1lutaladio-boop.github.io/Service-kin/espace-professionnel.html";
 
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -394,995 +360,656 @@ let photosEnCours = false;
 let inscriptionEnCours = false;
 let chargementEspace = false;
 let reinitialisationEnCours = false;
-
-let forfaitChoisi = null;
-let quotaPhotos = 4;
 let paiementEnCours = false;
+let planSelectionne = null;
 
 const $ = id => document.getElementById(id);
 
-function afficherMessage(id, texte, type = "info") {
-  const element = $(id);
-  element.className = "message " + type;
-  element.textContent = texte;
+const PLANS = {
+ gratuit:{nom:"Gratuit",prix:0,quota:4},
+ premium_pro:{nom:"Premium Pro",prix:5,quota:10},
+ premium_pro_plus:{nom:"Premium Pro Plus",prix:10,quota:20}
+};
+
+function afficherMessage(id, texte, type="info"){
+ const element=$(id);
+ if(!element)return;
+ element.className="message "+type;
+ element.textContent=texte;
 }
 
-function afficherFormulaire(type) {
-  $("formConnexion").classList.toggle("hidden", type !== "connexion");
-  $("formInscription").classList.toggle("hidden", type !== "inscription");
-  $("formReinitialisation").classList.add("hidden");
-  $("authTabs").classList.remove("hidden");
-  $("authMessage").textContent = "";
+function afficherFormulaire(type){
+ $("formConnexion").classList.toggle("hidden",type!=="connexion");
+ $("formInscription").classList.toggle("hidden",type!=="inscription");
+ $("formReinitialisation").classList.add("hidden");
+ $("authTabs").classList.remove("hidden");
+ $("authMessage").textContent="";
 }
 
-function afficherFormulaireReinitialisation() {
-  $("formConnexion").classList.add("hidden");
-  $("formInscription").classList.add("hidden");
-  $("formReinitialisation").classList.remove("hidden");
-  $("authTabs").classList.add("hidden");
-  $("authSection").classList.remove("hidden");
-  $("espace").classList.add("hidden");
-
-  afficherMessage(
-    "authMessage",
-    "Lien de récupération reconnu. Saisis maintenant ton nouveau mot de passe.",
-    "info"
-  );
+function afficherFormulaireReinitialisation(){
+ $("formConnexion").classList.add("hidden");
+ $("formInscription").classList.add("hidden");
+ $("formReinitialisation").classList.remove("hidden");
+ $("authTabs").classList.add("hidden");
+ $("authSection").classList.remove("hidden");
+ $("espace").classList.add("hidden");
+ afficherMessage("authMessage","Lien de récupération reconnu. Saisis maintenant ton nouveau mot de passe.","info");
 }
 
-function statutTexte(statut) {
-  const valeurs = {
-    en_attente: "En attente de validation",
-    approuve: "Compte approuvé",
-    refuse: "Compte refusé"
-  };
-  return valeurs[statut] || statut || "Non défini";
+function statutTexte(statut){
+ const valeurs={
+  en_attente:"En attente de validation",
+  approuve:"Compte approuvé",
+  refuse:"Compte refusé"
+ };
+ return valeurs[statut]||statut||"Non défini";
 }
 
-/* OUTILS ABONNEMENTS */
-
-function obtenirForfaitActif(data = professionnel) {
-  if (!data) return "gratuit";
-
-  const fin = data.date_fin_abonnement
-    ? new Date(data.date_fin_abonnement)
-    : null;
-
-  const abonnementValide =
-    data.statut_abonnement === "actif" &&
-    fin &&
-    !Number.isNaN(fin.getTime()) &&
-    fin.getTime() > Date.now();
-
-  return abonnementValide ? data.plan : "gratuit";
+function planEffectif(){
+ if(!professionnel)return "gratuit";
+ const plan=professionnel.plan||"gratuit";
+ const statut=professionnel.statut_abonnement||"gratuit";
+ const fin=professionnel.date_fin_abonnement?new Date(professionnel.date_fin_abonnement):null;
+ if(plan!=="gratuit" && statut==="actif" && fin && fin.getTime()>Date.now())return plan;
+ return "gratuit";
 }
 
-function obtenirQuotaPhotos() {
-  const plan = obtenirForfaitActif();
-
-  if (plan === "premium_pro_plus") return 20;
-  if (plan === "premium_pro") return 10;
-
-  return 4;
+function quotaPhotos(){
+ return PLANS[planEffectif()]?.quota||4;
 }
 
-function nomForfait(plan) {
-  const noms = {
-    gratuit: "Gratuit",
-    premium_pro: "Premium Pro",
-    premium_pro_plus: "Premium Pro Plus"
-  };
-
-  return noms[plan] || "Gratuit";
-}
-
-function montantForfait(plan) {
-  return plan === "premium_pro_plus" ? 10 : 5;
-}
-
-function dateLisible(date) {
-  if (!date) return "Non définie";
-
-  const valeur = new Date(date);
-
-  if (Number.isNaN(valeur.getTime())) return "Non définie";
-
-  return valeur.toLocaleDateString("fr-FR", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric"
-  });
-}
-
-function afficherResumeAbonnement() {
-  if (!professionnel) return;
-
-  const planActif = obtenirForfaitActif();
-  const fin = professionnel.date_fin_abonnement;
-
-  quotaPhotos = obtenirQuotaPhotos();
-
-  let texte = "";
-
-  if (planActif === "gratuit") {
-    texte =
-      "<strong>Forfait actuel : Gratuit</strong><br>" +
-      "Quota de photos : 4 maximum.<br>" +
-      "Choisis un forfait Premium pour bénéficier de fonctionnalités supplémentaires.";
-
-    if (
-      professionnel.statut_abonnement === "actif" &&
-      fin &&
-      new Date(fin).getTime() <= Date.now()
-    ) {
-      texte += "<br><span class='status expire'>Abonnement expiré</span>";
-    }
-  } else {
-    texte =
-      "<strong>Forfait actuel : " + nomForfait(planActif) + "</strong><br>" +
-      "Statut : <span class='status approuve'>Actif</span><br>" +
-      "Fin de l'abonnement : " + dateLisible(fin) + "<br>" +
-      "Quota de photos : " + quotaPhotos + " maximum.";
-  }
-
-  $("resumeAbonnement").innerHTML = texte;
-
-  if ($("compteur")) {
-    $("texteQuotaPhotos").textContent =
-      "Formats acceptés : JPG, PNG et WEBP. Maximum 5 Mo par photo. Quota de ton forfait : " +
-      quotaPhotos + " photos.";
-  }
-}
-
-function choisirForfait(plan) {
-  if (!professionnel) return;
-
-  if (professionnel.statut !== "approuve") {
-    alert("Ton compte doit être approuvé avant de pouvoir demander un abonnement.");
-    return;
-  }
-
-  if (!["premium_pro", "premium_pro_plus"].includes(plan)) return;
-
-  forfaitChoisi = plan;
-
-  const prix = montantForfait(plan);
-
-  $("resumeForfaitChoisi").textContent =
-    "Forfait choisi : " + nomForfait(plan) +
-    " — Montant : " + prix + " USD pour 30 jours.";
-
-  $("operateurPaiement").value = "";
-  $("referencePaiement").value = "";
-  $("messagePaiement").textContent = "";
-
-  $("formulairePaiement").classList.remove("hidden");
-  $("formulairePaiement").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function annulerPaiement() {
-  forfaitChoisi = null;
-  $("formulairePaiement").classList.add("hidden");
-  $("messagePaiement").textContent = "";
-}
-
-/* ENVOYER UNE DEMANDE DE PAIEMENT */
-
-async function soumettrePaiement() {
-  if (paiementEnCours) return;
-
-  if (!professionnel || !utilisateur) {
-    afficherMessage("messagePaiement", "Connecte-toi pour continuer.", "error");
-    return;
-  }
-
-  if (professionnel.statut !== "approuve") {
-    afficherMessage("messagePaiement", "Ton compte doit être approuvé.", "error");
-    return;
-  }
-
-  if (!forfaitChoisi) {
-    afficherMessage("messagePaiement", "Choisis d'abord un forfait.", "error");
-    return;
-  }
-
-  const operateur = $("operateurPaiement").value;
-  const reference = $("referencePaiement").value.trim();
-
-  if (!operateur) {
-    afficherMessage("messagePaiement", "Sélectionne ton opérateur Mobile Money.", "error");
-    return;
-  }
-
-  if (!reference) {
-    afficherMessage("messagePaiement", "Saisis la référence de ta transaction.", "error");
-    return;
-  }
-
-  if (reference.length < 4) {
-    afficherMessage("messagePaiement", "Vérifie la référence de ta transaction.", "error");
-    return;
-  }
-
-  paiementEnCours = true;
-  $("btnSoumettrePaiement").disabled = true;
-  $("btnSoumettrePaiement").textContent = "Envoi en cours...";
-
-  try {
-    const { data, error } = await db
-      .from("paiements_professionnels")
-      .insert({
-        professionnel_id: professionnel.id,
-        plan: forfaitChoisi,
-        moyen_paiement: operateur,
-        reference_transaction: reference
-      })
-      .select("id, plan, montant, devise, moyen_paiement, reference_transaction, statut, date_soumission, created_at")
-      .single();
-
-    if (error) throw error;
-
-    afficherMessage(
-      "messagePaiement",
-      "Ta demande a été enregistrée. Elle est en attente de vérification par l'administrateur. Ton forfait ne sera activé qu'après validation.",
-      "success"
-    );
-
-    $("referencePaiement").value = "";
-
-    await chargerPaiements();
-
-  } catch (error) {
-    console.error("Erreur demande de paiement :", error);
-
-    afficherMessage(
-      "messagePaiement",
-      "Impossible d'enregistrer la demande : " + error.message,
-      "error"
-    );
-  } finally {
-    paiementEnCours = false;
-    $("btnSoumettrePaiement").disabled = false;
-    $("btnSoumettrePaiement").textContent = "Envoyer ma demande de validation";
-  }
-}
-
-/* HISTORIQUE DES PAIEMENTS */
-
-async function chargerPaiements() {
-  if (!professionnel) return;
-
-  const liste = $("historiquePaiements");
-  liste.textContent = "Chargement de l'historique...";
-
-  try {
-    const { data, error } = await db
-      .from("paiements_professionnels")
-      .select("id, plan, montant, devise, moyen_paiement, reference_transaction, statut, date_soumission, date_validation, created_at")
-      .eq("professionnel_id", professionnel.id)
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    liste.replaceChildren();
-
-    if (!data || !data.length) {
-      liste.innerHTML = "<div class='empty'>Aucune demande de paiement pour le moment.</div>";
-      return;
-    }
-
-    const operateurs = {
-      mpesa: "M-Pesa",
-      airtel_money: "Airtel Money",
-      orange_money: "Orange Money"
-    };
-
-    const statuts = {
-      en_attente: "En attente de vérification",
-      valide: "Paiement validé",
-      refuse: "Paiement refusé"
-    };
-
-    for (const paiement of data) {
-      const bloc = document.createElement("div");
-      bloc.className = "payment-item";
-
-      const titre = document.createElement("strong");
-      titre.textContent = nomForfait(paiement.plan);
-
-      const montant = document.createElement("div");
-      montant.textContent =
-        "Montant : " + paiement.montant + " " + (paiement.devise || "USD");
-
-      const operateur = document.createElement("div");
-      operateur.textContent =
-        "Opérateur : " + (operateurs[paiement.moyen_paiement] || paiement.moyen_paiement);
-
-      const reference = document.createElement("div");
-      reference.textContent =
-        "Référence : " + (paiement.reference_transaction || "Non renseignée");
-
-      const date = document.createElement("div");
-      date.textContent =
-        "Date de demande : " + dateLisible(paiement.date_soumission || paiement.created_at);
-
-      const statut = document.createElement("span");
-      statut.className = "status " + (paiement.statut || "");
-      statut.textContent = statuts[paiement.statut] || paiement.statut || "Non défini";
-
-      bloc.append(titre, montant, operateur, reference, date, statut);
-
-      if (paiement.date_validation) {
-        const validation = document.createElement("div");
-        validation.textContent =
-          "Date de validation : " + dateLisible(paiement.date_validation);
-        bloc.append(validation);
-      }
-
-      liste.append(bloc);
-    }
-
-  } catch (error) {
-    console.error("Erreur historique paiements :", error);
-    liste.textContent = "Impossible de charger l'historique : " + error.message;
-  }
+function dateLisible(valeur){
+ if(!valeur)return "Non renseignée";
+ const date=new Date(valeur);
+ if(Number.isNaN(date.getTime()))return "Non renseignée";
+ return date.toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
 }
 
 /* INSCRIPTION PROFESSIONNELLE */
+async function inscrire(){
+ if(inscriptionEnCours)return;
+ const nom=$("insNom").value.trim();
+ const metier=$("insMetier").value.trim();
+ const quartier=$("insQuartier").value.trim();
+ const telephone=$("insTelephone").value.trim();
+ const services=$("insServices").value.trim();
+ const email=$("insEmail").value.trim().toLowerCase();
+ const password=$("insPassword").value;
 
-async function inscrire() {
-  if (inscriptionEnCours) return;
+ if(!nom||!metier||!quartier||!telephone||!email||!password){
+  afficherMessage("authMessage","Remplis tous les champs obligatoires.","error");return;
+ }
+ if(password.length<8){
+  afficherMessage("authMessage","Le mot de passe doit contenir au moins 8 caractères.","error");return;
+ }
 
-  const nom = $("insNom").value.trim();
-  const metier = $("insMetier").value.trim();
-  const quartier = $("insQuartier").value.trim();
-  const telephone = $("insTelephone").value.trim();
-  const services = $("insServices").value.trim();
-  const email = $("insEmail").value.trim().toLowerCase();
-  const password = $("insPassword").value;
+ inscriptionEnCours=true;
+ $("btnInscription").disabled=true;
+ $("btnInscription").textContent="Création du compte...";
+ afficherMessage("authMessage","Création de ton compte professionnel en cours...");
 
-  if (!nom || !metier || !quartier || !telephone || !email || !password) {
-    afficherMessage("authMessage", "Remplis tous les champs obligatoires.", "error");
-    return;
+ try{
+  const {data,error}=await db.auth.signUp({
+   email,password,
+   options:{emailRedirectTo:URL_ESPACE,data:{nom,metier,quartier,telephone,services}}
+  });
+  if(error)throw error;
+
+  if(data.session){
+   afficherMessage("authMessage","Compte créé avec succès. Chargement de ton espace professionnel...","success");
+   await chargerEspace();
+   if(professionnel){
+    $("formInscription").classList.add("hidden");
+    $("formConnexion").classList.add("hidden");
+    $("authMessage").textContent="";
+   }
+  }else{
+   afficherMessage("authMessage","Ton compte a été créé, mais aucune session n'a été ouverte. Vérifie les réglages de confirmation e-mail dans Supabase.","info");
   }
-
-  if (password.length < 8) {
-    afficherMessage("authMessage", "Le mot de passe doit contenir au moins 8 caractères.", "error");
-    return;
-  }
-
-  inscriptionEnCours = true;
-  $("btnInscription").disabled = true;
-  $("btnInscription").textContent = "Création du compte...";
-  afficherMessage("authMessage", "Création de ton compte professionnel en cours...");
-
-  try {
-    const { data, error } = await db.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: URL_ESPACE,
-        data: { nom, metier, quartier, telephone, services }
-      }
-    });
-
-    if (error) throw error;
-
-    if (data.session) {
-      afficherMessage(
-        "authMessage",
-        "Compte créé avec succès. Chargement de ton espace professionnel...",
-        "success"
-      );
-
-      await chargerEspace();
-
-      if (professionnel) {
-        $("formInscription").classList.add("hidden");
-        $("formConnexion").classList.add("hidden");
-        $("authMessage").textContent = "";
-      }
-    } else {
-      afficherMessage(
-        "authMessage",
-        "Ton compte a été créé, mais aucune session n'a été ouverte. Vérifie les réglages de confirmation e-mail dans Supabase.",
-        "info"
-      );
-    }
-  } catch (error) {
-    afficherMessage("authMessage", "Erreur : " + (error.message || "Inscription impossible."), "error");
-  } finally {
-    inscriptionEnCours = false;
-    $("btnInscription").disabled = false;
-    $("btnInscription").textContent = "Créer mon compte";
-  }
+ }catch(error){
+  afficherMessage("authMessage","Erreur : "+(error.message||"Inscription impossible."),"error");
+ }finally{
+  inscriptionEnCours=false;
+  $("btnInscription").disabled=false;
+  $("btnInscription").textContent="Créer mon compte";
+ }
 }
 
-/* DEMANDER UN LIEN DE RÉINITIALISATION */
-
-async function demanderReinitialisation() {
-  const email = $("emailConnexion").value.trim().toLowerCase();
-
-  if (!email) {
-    afficherMessage(
-      "authMessage",
-      "Saisis d'abord ton adresse e-mail dans le champ de connexion.",
-      "error"
-    );
-    return;
-  }
-
-  afficherMessage("authMessage", "Envoi du lien de récupération en cours...");
-
-  try {
-    const { error } = await db.auth.resetPasswordForEmail(email, {
-      redirectTo: URL_ESPACE + "?mode=reinitialisation"
-    });
-
-    if (error) throw error;
-
-    afficherMessage(
-      "authMessage",
-      "Un lien de récupération vient d'être envoyé. Ouvre le nouvel e-mail et clique sur le lien pour choisir ton nouveau mot de passe.",
-      "success"
-    );
-  } catch (error) {
-    afficherMessage(
-      "authMessage",
-      "Impossible d'envoyer le lien : " + error.message,
-      "error"
-    );
-  }
+/* RÉINITIALISATION DU MOT DE PASSE */
+async function demanderReinitialisation(){
+ const email=$("emailConnexion").value.trim().toLowerCase();
+ if(!email){
+  afficherMessage("authMessage","Saisis d'abord ton adresse e-mail dans le champ de connexion.","error");return;
+ }
+ afficherMessage("authMessage","Envoi du lien de récupération en cours...");
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{
+   redirectTo:URL_ESPACE+"?mode=reinitialisation"
+  });
+  if(error)throw error;
+  afficherMessage("authMessage","Un lien de récupération vient d'être envoyé. Ouvre le nouvel e-mail et clique sur le lien pour choisir ton nouveau mot de passe.","success");
+ }catch(error){
+  afficherMessage("authMessage","Impossible d'envoyer le lien : "+error.message,"error");
+ }
 }
 
-/* ENREGISTRER LE NOUVEAU MOT DE PASSE */
+async function enregistrerNouveauMotDePasse(){
+ if(reinitialisationEnCours)return;
+ const password=$("nouveauPassword").value;
+ const confirmation=$("confirmationPassword").value;
+ if(!password||!confirmation){
+  afficherMessage("authMessage","Remplis les deux champs du mot de passe.","error");return;
+ }
+ if(password.length<8){
+  afficherMessage("authMessage","Le mot de passe doit contenir au moins 8 caractères.","error");return;
+ }
+ if(password!==confirmation){
+  afficherMessage("authMessage","Les deux mots de passe ne correspondent pas.","error");return;
+ }
 
-async function enregistrerNouveauMotDePasse() {
-  if (reinitialisationEnCours) return;
-
-  const password = $("nouveauPassword").value;
-  const confirmation = $("confirmationPassword").value;
-
-  if (!password || !confirmation) {
-    afficherMessage("authMessage", "Remplis les deux champs du mot de passe.", "error");
-    return;
+ reinitialisationEnCours=true;
+ $("btnNouveauPassword").disabled=true;
+ $("btnNouveauPassword").textContent="Enregistrement...";
+ try{
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!sessionData.session){
+   throw new Error("Le lien de récupération n'est pas valide ou a expiré. Demande un nouveau lien depuis la page de connexion.");
   }
+  const {error}=await db.auth.updateUser({password});
+  if(error)throw error;
 
-  if (password.length < 8) {
-    afficherMessage("authMessage", "Le mot de passe doit contenir au moins 8 caractères.", "error");
-    return;
-  }
-
-  if (password !== confirmation) {
-    afficherMessage("authMessage", "Les deux mots de passe ne correspondent pas.", "error");
-    return;
-  }
-
-  reinitialisationEnCours = true;
-  $("btnNouveauPassword").disabled = true;
-  $("btnNouveauPassword").textContent = "Enregistrement...";
-
-  try {
-    const { data: sessionData, error: sessionError } = await db.auth.getSession();
-
-    if (sessionError) throw sessionError;
-
-    if (!sessionData.session) {
-      throw new Error(
-        "Le lien de récupération n'est pas valide ou a expiré. Demande un nouveau lien depuis la page de connexion."
-      );
-    }
-
-    const { error } = await db.auth.updateUser({ password });
-
-    if (error) throw error;
-
-    afficherMessage(
-      "authMessage",
-      "Ton nouveau mot de passe a été enregistré. Chargement de ton espace professionnel...",
-      "success"
-    );
-
-    $("nouveauPassword").value = "";
-    $("confirmationPassword").value = "";
-
-    window.history.replaceState(
-      {},
-      document.title,
-      window.location.pathname
-    );
-
-    await chargerEspace();
-
-  } catch (error) {
-    afficherMessage("authMessage", "Erreur : " + error.message, "error");
-  } finally {
-    reinitialisationEnCours = false;
-    $("btnNouveauPassword").disabled = false;
-    $("btnNouveauPassword").textContent = "Enregistrer le nouveau mot de passe";
-  }
+  afficherMessage("authMessage","Ton nouveau mot de passe a été enregistré. Chargement de ton espace professionnel...","success");
+  $("nouveauPassword").value="";
+  $("confirmationPassword").value="";
+  window.history.replaceState({},document.title,window.location.pathname);
+  await chargerEspace();
+ }catch(error){
+  afficherMessage("authMessage","Erreur : "+error.message,"error");
+ }finally{
+  reinitialisationEnCours=false;
+  $("btnNouveauPassword").disabled=false;
+  $("btnNouveauPassword").textContent="Enregistrer le nouveau mot de passe";
+ }
 }
 
 /* CONNEXION */
-
-async function connecter() {
-  const email = $("emailConnexion").value.trim().toLowerCase();
-  const password = $("passwordConnexion").value;
-
-  if (!email || !password) {
-    afficherMessage("authMessage", "Saisis ton e-mail et ton mot de passe.", "error");
-    return;
-  }
-
-  $("btnConnexion").disabled = true;
-  afficherMessage("authMessage", "Connexion en cours...");
-
-  try {
-    const { error } = await db.auth.signInWithPassword({ email, password });
-    if (error) throw error;
-    await chargerEspace();
-  } catch (error) {
-    afficherMessage("authMessage", "Connexion impossible : " + error.message, "error");
-  } finally {
-    $("btnConnexion").disabled = false;
-  }
+async function connecter(){
+ const email=$("emailConnexion").value.trim().toLowerCase();
+ const password=$("passwordConnexion").value;
+ if(!email||!password){
+  afficherMessage("authMessage","Saisis ton e-mail et ton mot de passe.","error");return;
+ }
+ $("btnConnexion").disabled=true;
+ afficherMessage("authMessage","Connexion en cours...");
+ try{
+  const {error}=await db.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  await chargerEspace();
+ }catch(error){
+  afficherMessage("authMessage","Connexion impossible : "+error.message,"error");
+ }finally{
+  $("btnConnexion").disabled=false;
+ }
 }
 
-/* CHARGEMENT DU PROFIL */
-
-async function chargerEspace() {
-  if (chargementEspace) return;
-  chargementEspace = true;
-
-  try {
-    const { data: { user }, error: erreurAuth } = await db.auth.getUser();
-
-    if (erreurAuth || !user) {
-      afficherMessage("authMessage", "Connecte-toi pour accéder à ton espace.", "error");
-      return;
-    }
-
-    utilisateur = user;
-
-    const { data, error } = await db
-      .from("professionnels")
-      .select("id, nom, metier, quartier, telephone, services, statut, plan, statut_abonnement, date_debut_abonnement, date_fin_abonnement")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    if (!data) {
-      afficherMessage(
-        "authMessage",
-        "Ton compte existe, mais ton profil professionnel n'a pas été trouvé. Ne crée pas un autre compte. Vérifie le déclencheur automatique dans Supabase.",
-        "error"
-      );
-      return;
-    }
-
-    professionnel = data;
-
-    $("authSection").classList.add("hidden");
-    $("espace").classList.remove("hidden");
-
-    $("nomProfessionnel").textContent =
-      (data.nom || "Professionnel") + (data.metier ? " – " + data.metier : "");
-
-    $("statutProfessionnel").textContent = statutTexte(data.statut);
-    $("statutProfessionnel").className = "status " + data.statut;
-
-    $("profilNom").value = data.nom || "";
-    $("profilMetier").value = data.metier || "";
-    $("profilQuartier").value = data.quartier || "";
-    $("profilTelephone").value = data.telephone || "";
-    $("profilServices").value = data.services || "";
-
-    const approuve = data.statut === "approuve";
-
-    $("editionProfil").classList.toggle("hidden", !approuve);
-    $("zonePhotos").classList.toggle("hidden", !approuve);
-
-    afficherResumeAbonnement();
-
-    // L'historique et le forfait sont accessibles dès que le profil existe.
-    await chargerPaiements();
-
-    if (approuve) {
-      afficherMessage(
-        "messageStatut",
-        "Ton compte est approuvé. Tu peux gérer ton profil, tes abonnements et tes réalisations.",
-        "success"
-      );
-      await chargerPhotos();
-      await chargerDemandes();
-
-    } else if (data.statut === "en_attente") {
-      afficherMessage(
-        "messageStatut",
-        "Ton inscription est bien enregistrée. Ton dossier est en attente de validation par l'administrateur. Tu pourras modifier ton profil et envoyer tes photos après approbation.",
-        "info"
-      );
-      $("listeDemandes").textContent =
-        "Les demandes seront accessibles après approbation du compte.";
-
-    } else {
-      afficherMessage(
-        "messageStatut",
-        "Ton compte n'est pas approuvé. Contacte l'administrateur de SERVICE KIN.",
-        "error"
-      );
-      $("listeDemandes").textContent = "Accès aux demandes indisponible.";
-    }
-
-  } catch (error) {
-    afficherMessage("authMessage", "Erreur lors du chargement du profil : " + error.message, "error");
-  } finally {
-    chargementEspace = false;
+/* CHARGEMENT DU PROFIL ET DE L'ABONNEMENT */
+async function chargerEspace(){
+ if(chargementEspace)return;
+ chargementEspace=true;
+ try{
+  const {data:{user},error:erreurAuth}=await db.auth.getUser();
+  if(erreurAuth||!user){
+   afficherMessage("authMessage","Connecte-toi pour accéder à ton espace.","error");return;
   }
+  utilisateur=user;
+
+  const {data,error}=await db.from("professionnels")
+   .select("id, nom, metier, quartier, telephone, services, statut, plan, statut_abonnement, date_debut_abonnement, date_fin_abonnement")
+   .eq("user_id",user.id).maybeSingle();
+
+  if(error)throw error;
+  if(!data){
+   afficherMessage("authMessage","Ton compte existe, mais ton profil professionnel n'a pas été trouvé. Ne crée pas un autre compte. Vérifie le déclencheur automatique dans Supabase.","error");
+   return;
+  }
+
+  professionnel=data;
+  $("authSection").classList.add("hidden");
+  $("espace").classList.remove("hidden");
+
+  $("nomProfessionnel").textContent=(data.nom||"Professionnel")+(data.metier?" – "+data.metier:"");
+  $("statutProfessionnel").textContent=statutTexte(data.statut);
+  $("statutProfessionnel").className="status "+(data.statut||"");
+
+  $("profilNom").value=data.nom||"";
+  $("profilMetier").value=data.metier||"";
+  $("profilQuartier").value=data.quartier||"";
+  $("profilTelephone").value=data.telephone||"";
+  $("profilServices").value=data.services||"";
+
+  const approuve=data.statut==="approuve";
+  $("editionProfil").classList.toggle("hidden",!approuve);
+  $("zonePhotos").classList.toggle("hidden",!approuve);
+
+  if(approuve){
+   afficherMessage("messageStatut","Ton compte est approuvé. Tu peux gérer ton profil et tes réalisations.","success");
+   await afficherAbonnement();
+   await chargerPhotos();
+   await chargerDemandes();
+   await chargerHistoriquePaiements();
+  }else if(data.statut==="en_attente"){
+   afficherMessage("messageStatut","Ton inscription est bien enregistrée. Ton dossier est en attente de validation par l'administrateur. Tu pourras modifier ton profil et envoyer tes photos après approbation.","info");
+   $("listeDemandes").textContent="Les demandes seront accessibles après approbation du compte.";
+   await afficherAbonnement();
+   await chargerHistoriquePaiements();
+  }else{
+   afficherMessage("messageStatut","Ton compte n'est pas approuvé. Contacte l'administrateur de SERVICE KIN.","error");
+   $("listeDemandes").textContent="Accès aux demandes indisponible.";
+   await afficherAbonnement();
+   await chargerHistoriquePaiements();
+  }
+ }catch(error){
+  afficherMessage("authMessage","Erreur lors du chargement du profil : "+error.message,"error");
+ }finally{
+  chargementEspace=false;
+ }
+}
+
+/* AFFICHAGE DE L'ABONNEMENT */
+async function afficherAbonnement(){
+ if(!professionnel)return;
+ const plan=planEffectif();
+ const infos=PLANS[plan]||PLANS.gratuit;
+ const statut=professionnel.statut_abonnement||"gratuit";
+ const fin=professionnel.date_fin_abonnement;
+ const finValide=fin&&new Date(fin).getTime()>Date.now();
+
+ $("resumeAbonnement").replaceChildren();
+ const ligne1=document.createElement("div");
+ ligne1.textContent="Forfait actuel : "+infos.nom;
+ const ligne2=document.createElement("div");
+ ligne2.textContent="Statut de l'abonnement : "+(plan==="gratuit"?"Gratuit":(finValide?"Actif":"Expiré ou inactif"));
+ const ligne3=document.createElement("div");
+ ligne3.textContent="Limite de photos : "+infos.quota;
+ const ligne4=document.createElement("div");
+ ligne4.textContent="Fin de validité : "+(plan==="gratuit"?"Sans abonnement payant":dateLisible(fin));
+ $("resumeAbonnement").append(ligne1,ligne2,ligne3,ligne4);
+
+ $("carteGratuit").classList.toggle("plan-actif",plan==="gratuit");
+ $("cartePremiumPro").classList.toggle("plan-actif",plan==="premium_pro");
+ $("cartePremiumPlus").classList.toggle("plan-actif",plan==="premium_pro_plus");
+}
+
+/* CHOIX D'UN FORFAIT */
+function choisirPlan(plan){
+ if(!PLANS[plan])return;
+ if(plan==="gratuit"){
+  planSelectionne=null;
+  $("formulairePaiement").classList.add("hidden");
+  afficherMessage("paiementMessage","Le forfait gratuit reste accessible sans paiement. Il comprend jusqu'à 4 photos.","info");
+  return;
+ }
+ planSelectionne=plan;
+ $("titrePaiement").textContent="Demande de paiement – "+PLANS[plan].nom+" ("+PLANS[plan].prix+" $)";
+ $("referencePaiement").value="";
+ $("paiementMessage").textContent="";
+ $("formulairePaiement").classList.remove("hidden");
+ $("formulairePaiement").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function annulerPaiement(){
+ planSelectionne=null;
+ $("formulairePaiement").classList.add("hidden");
+ $("referencePaiement").value="";
+ $("telephonePaiement").value="";
+ $("paiementMessage").textContent="";
+}
+
+/* ENREGISTREMENT DE LA DEMANDE DE PAIEMENT */
+async function soumettrePaiement(){
+ if(paiementEnCours)return;
+ if(!utilisateur||!professionnel){
+  afficherMessage("paiementMessage","Connecte-toi avant de soumettre une demande.","error");return;
+ }
+ if(!planSelectionne||!PLANS[planSelectionne]){
+  afficherMessage("paiementMessage","Choisis d'abord un forfait payant.","error");return;
+ }
+
+ const operateur=$("operateurPaiement").value;
+ const telephone=$("telephonePaiement").value.trim();
+ const reference=$("referencePaiement").value.trim();
+
+ if(!telephone||!reference){
+  afficherMessage("paiementMessage","Saisis ton numéro de téléphone et la référence de la transaction.","error");return;
+ }
+ if(!["mpesa","airtel_money","orange_money"].includes(operateur)){
+  afficherMessage("paiementMessage","Opérateur de paiement non reconnu.","error");return;
+ }
+
+ paiementEnCours=true;
+ $("btnSoumettrePaiement").disabled=true;
+ $("btnSoumettrePaiement").textContent="Enregistrement de la demande...";
+ afficherMessage("paiementMessage","Enregistrement de ta demande de validation...");
+
+ try{
+  const {error}=await db.from("paiements_professionnels").insert({
+   professionnel_id:professionnel.id,
+   plan:planSelectionne,
+   moyen_paiement:operateur,
+   reference_transaction:reference
+  });
+  if(error)throw error;
+
+  afficherMessage("paiementMessage","Ta demande a été enregistrée. Elle est en attente de vérification par l'administrateur. Ton forfait ne sera activé qu'après validation.","success");
+  $("referencePaiement").value="";
+  planSelectionne=null;
+  $("formulairePaiement").classList.add("hidden");
+  await chargerHistoriquePaiements();
+ }catch(error){
+  afficherMessage("paiementMessage","Impossible d'enregistrer la demande : "+error.message,"error");
+ }finally{
+  paiementEnCours=false;
+  $("btnSoumettrePaiement").disabled=false;
+  $("btnSoumettrePaiement").textContent="Envoyer ma demande de validation";
+ }
+}
+
+/* HISTORIQUE DES PAIEMENTS */
+async function chargerHistoriquePaiements(){
+ const liste=$("historiquePaiements");
+ if(!liste||!professionnel)return;
+ liste.textContent="Chargement de l'historique...";
+ try{
+  const {data,error}=await db.from("paiements_professionnels")
+   .select("id, plan, montant, devise, moyen_paiement, reference_transaction, statut, date_soumission, date_validation, created_at")
+   .eq("professionnel_id",professionnel.id)
+   .order("created_at",{ascending:false});
+
+  if(error)throw error;
+  liste.replaceChildren();
+
+  if(!data||!data.length){
+   liste.textContent="Aucune demande de paiement enregistrée pour le moment.";
+   return;
+  }
+
+  for(const paiement of data){
+   const bloc=document.createElement("div");
+   bloc.className="payment-history";
+
+   const plan=PLANS[paiement.plan]?.nom||paiement.plan||"Forfait";
+   const operateurs={
+    mpesa:"M-Pesa (Vodacom)",
+    airtel_money:"Airtel Money",
+    orange_money:"Orange Money"
+   };
+   const statuts={
+    en_attente:"En attente de validation",
+    valide:"Paiement validé",
+    refuse:"Paiement refusé"
+   };
+
+   const titre=document.createElement("strong");
+   titre.textContent=plan;
+   const montant=document.createElement("div");
+   montant.textContent="Montant : "+(paiement.montant??"Non précisé")+" "+(paiement.devise||"USD");
+   const operateur=document.createElement("div");
+   operateur.textContent="Opérateur : "+(operateurs[paiement.moyen_paiement]||paiement.moyen_paiement||"Non précisé");
+   const reference=document.createElement("div");
+   reference.textContent="Référence : "+(paiement.reference_transaction||"Non renseignée");
+   const statut=document.createElement("span");
+   statut.className="status "+(paiement.statut||"");
+   statut.textContent=statuts[paiement.statut]||paiement.statut||"État inconnu";
+   const date=document.createElement("div");
+   date.textContent="Date de demande : "+dateLisible(paiement.date_soumission||paiement.created_at);
+
+   bloc.append(titre,montant,operateur,reference,statut,date);
+   if(paiement.date_validation){
+    const validation=document.createElement("div");
+    validation.textContent="Date de validation : "+dateLisible(paiement.date_validation);
+    bloc.append(validation);
+   }
+   liste.append(bloc);
+  }
+ }catch(error){
+  liste.textContent="Impossible de charger l'historique : "+error.message;
+ }
 }
 
 /* MODIFICATION DU PROFIL */
+async function modifierProfil(){
+ if(!professionnel||professionnel.statut!=="approuve")return;
+ afficherMessage("profilMessage","Enregistrement en cours...");
+ try{
+  const {error}=await db.rpc("service_kin_modifier_profil",{
+   p_nom:$("profilNom").value.trim(),
+   p_metier:$("profilMetier").value.trim(),
+   p_quartier:$("profilQuartier").value.trim(),
+   p_telephone:$("profilTelephone").value.trim(),
+   p_services:$("profilServices").value.trim()
+  });
+  if(error)throw error;
 
-async function modifierProfil() {
-  if (!professionnel || professionnel.statut !== "approuve") return;
+  professionnel.nom=$("profilNom").value.trim();
+  professionnel.metier=$("profilMetier").value.trim();
+  professionnel.quartier=$("profilQuartier").value.trim();
+  professionnel.telephone=$("profilTelephone").value.trim();
+  professionnel.services=$("profilServices").value.trim();
 
-  afficherMessage("profilMessage", "Enregistrement en cours...");
-
-  try {
-    const { error } = await db.rpc("service_kin_modifier_profil", {
-      p_nom: $("profilNom").value.trim(),
-      p_metier: $("profilMetier").value.trim(),
-      p_quartier: $("profilQuartier").value.trim(),
-      p_telephone: $("profilTelephone").value.trim(),
-      p_services: $("profilServices").value.trim()
-    });
-
-    if (error) throw error;
-
-    professionnel.nom = $("profilNom").value.trim();
-    professionnel.metier = $("profilMetier").value.trim();
-    professionnel.quartier = $("profilQuartier").value.trim();
-    professionnel.telephone = $("profilTelephone").value.trim();
-    professionnel.services = $("profilServices").value.trim();
-
-    $("nomProfessionnel").textContent =
-      professionnel.nom + " – " + professionnel.metier;
-
-    afficherMessage("profilMessage", "Profil mis à jour avec succès.", "success");
-
-  } catch (error) {
-    afficherMessage("profilMessage", "Erreur : " + error.message, "error");
-  }
+  $("nomProfessionnel").textContent=professionnel.nom+" – "+professionnel.metier;
+  afficherMessage("profilMessage","Profil mis à jour avec succès.","success");
+ }catch(error){
+  afficherMessage("profilMessage","Erreur : "+error.message,"error");
+ }
 }
 
 /* CHARGEMENT DES PHOTOS */
+async function chargerPhotos(){
+ if(!professionnel||professionnel.statut!=="approuve")return;
+ const liste=$("listePhotos");
+ liste.textContent="Chargement des photos...";
 
-async function chargerPhotos() {
-  if (!professionnel || professionnel.statut !== "approuve") return;
+ const {data,error}=await db.from("realisations")
+  .select("id, photo_path, description, statut, created_at")
+  .eq("professionnel_id",professionnel.id)
+  .order("created_at",{ascending:false});
 
-  const liste = $("listePhotos");
-  liste.textContent = "Chargement des photos...";
+ if(error){
+  liste.textContent="Impossible de charger les photos : "+error.message;return;
+ }
 
-  const { data, error } = await db
-    .from("realisations")
-    .select("id, photo_path, description, statut, created_at")
-    .eq("professionnel_id", professionnel.id)
-    .order("created_at", { ascending: false });
+ const photos=data||[];
+ const actives=photos.filter(p=>p.statut!=="refusee").length;
+ const quota=quotaPhotos();
+ $("compteur").textContent="Photos enregistrées : "+actives+" / "+quota;
+ liste.replaceChildren();
 
-  if (error) {
-    liste.textContent = "Impossible de charger les photos : " + error.message;
-    return;
+ if(!photos.length){
+  liste.textContent="Tu n’as pas encore envoyé de réalisation.";return;
+ }
+
+ for(const photo of photos){
+  const bloc=document.createElement("div");
+  bloc.className="photo";
+  const titre=document.createElement("strong");
+  titre.textContent=photo.description||"Ma réalisation";
+  const statut=document.createElement("span");
+  statut.className="status "+(photo.statut||"");
+  statut.textContent=photo.statut||"Non défini";
+  bloc.append(titre,document.createElement("br"),statut);
+
+  if(photo.photo_path){
+   const {data:urlData,error:urlError}=await db.storage.from("realisations")
+    .createSignedUrl(photo.photo_path,3600);
+   if(!urlError&&urlData&&urlData.signedUrl){
+    const image=document.createElement("img");
+    image.src=urlData.signedUrl;
+    image.alt="Réalisation professionnelle";
+    image.loading="lazy";
+    bloc.append(image);
+   }
   }
-
-  const photos = data || [];
-  const actives = photos.filter(p => p.statut !== "refusee").length;
-
-  quotaPhotos = obtenirQuotaPhotos();
-
-  $("compteur").textContent =
-    "Photos enregistrées : " + actives + " / " + quotaPhotos;
-
-  $("texteQuotaPhotos").textContent =
-    "Formats acceptés : JPG, PNG et WEBP. Maximum 5 Mo par photo. Quota de ton forfait : " +
-    quotaPhotos + " photos.";
-
-  liste.replaceChildren();
-
-  if (!photos.length) {
-    liste.textContent = "Tu n’as pas encore envoyé de réalisation.";
-    return;
-  }
-
-  for (const photo of photos) {
-    const bloc = document.createElement("div");
-    bloc.className = "photo";
-
-    const titre = document.createElement("strong");
-    titre.textContent = photo.description || "Ma réalisation";
-
-    const statut = document.createElement("span");
-    statut.className = "status " + photo.statut;
-    statut.textContent = photo.statut || "Non défini";
-
-    bloc.append(titre, document.createElement("br"), statut);
-
-    if (photo.photo_path) {
-      const { data: urlData, error: urlError } = await db.storage
-        .from("realisations")
-        .createSignedUrl(photo.photo_path, 3600);
-
-      if (!urlError && urlData && urlData.signedUrl) {
-        const image = document.createElement("img");
-        image.src = urlData.signedUrl;
-        image.alt = "Réalisation professionnelle";
-        image.loading = "lazy";
-        bloc.append(image);
-      }
-    }
-
-    liste.append(bloc);
-  }
+  liste.append(bloc);
+ }
 }
 
-/* ENVOI DES PHOTOS : QUOTA SELON LE FORFAIT */
+/* ENVOI DES PHOTOS */
+async function envoyerPhotos(){
+ if(photosEnCours||!professionnel||professionnel.statut!=="approuve")return;
+ const fichiers=Array.from($("photos").files||[]);
+ const description=$("description").value.trim();
 
-async function envoyerPhotos() {
-  if (photosEnCours || !professionnel || professionnel.statut !== "approuve") return;
+ if(!fichiers.length){
+  afficherMessage("photoMessage","Choisis au moins une photo.","error");return;
+ }
+ for(const fichier of fichiers){
+  if(!["image/jpeg","image/png","image/webp"].includes(fichier.type)||fichier.size>5*1024*1024){
+   afficherMessage("photoMessage","Chaque photo doit être JPG, PNG ou WEBP et faire 5 Mo maximum.","error");return;
+  }
+ }
 
-  const fichiers = Array.from($("photos").files || []);
-  const description = $("description").value.trim();
+ photosEnCours=true;
+ $("btnEnvoi").disabled=true;
+ afficherMessage("photoMessage","Vérification du nombre de photos...");
+ let cheminEnCours=null;
 
-  if (!fichiers.length) {
-    afficherMessage("photoMessage", "Choisis au moins une photo.", "error");
-    return;
+ try{
+  const {data:existantes,error:erreurLecture}=await db.from("realisations")
+   .select("id").eq("professionnel_id",professionnel.id).neq("statut","refusee");
+
+  if(erreurLecture)throw new Error("Lecture des réalisations impossible : "+erreurLecture.message);
+
+  const quota=quotaPhotos();
+  const nombreActuel=(existantes||[]).length;
+  if(nombreActuel+fichiers.length>quota){
+   throw new Error("Limite de "+quota+" photos pour ton forfait actuel. Il te reste "+Math.max(0,quota-nombreActuel)+" place(s).");
   }
 
-  for (const fichier of fichiers) {
-    if (
-      !["image/jpeg", "image/png", "image/webp"].includes(fichier.type) ||
-      fichier.size > 5 * 1024 * 1024
-    ) {
-      afficherMessage(
-        "photoMessage",
-        "Chaque photo doit être JPG, PNG ou WEBP et faire 5 Mo maximum.",
-        "error"
-      );
-      return;
-    }
+  for(const fichier of fichiers){
+   const extension=fichier.name.split(".").pop().toLowerCase();
+   const identifiantFichier=(window.crypto&&typeof window.crypto.randomUUID==="function")
+    ?window.crypto.randomUUID()
+    :Date.now()+"-"+Math.random().toString(36).slice(2);
+
+   const chemin=professionnel.id+"/"+utilisateur.id+"/"+identifiantFichier+"."+extension;
+   cheminEnCours=chemin;
+
+   afficherMessage("photoMessage","Envoi de la photo dans le stockage sécurisé...");
+   const {error:erreurUpload}=await db.storage.from("realisations").upload(chemin,fichier,{
+    contentType:fichier.type,upsert:false
+   });
+   if(erreurUpload)throw new Error("BLOCAGE DU STOCKAGE DES PHOTOS : "+erreurUpload.message);
+
+   afficherMessage("photoMessage","Photo téléversée. Enregistrement de la réalisation...");
+   const {error:erreurInsertion}=await db.from("realisations").insert({
+    professionnel_id:professionnel.id,
+    photo_path:chemin,
+    description:description||"Réalisation",
+    statut:"en_attente"
+   });
+
+   if(erreurInsertion){
+    throw new Error("BLOCAGE DE LA TABLE REALISATIONS : "+erreurInsertion.message+". Le fichier a été téléversé, mais sa fiche n'a pas été enregistrée.");
+   }
+   cheminEnCours=null;
   }
 
-  photosEnCours = true;
-  $("btnEnvoi").disabled = true;
-  afficherMessage("photoMessage", "Vérification du nombre de photos...");
-
-  let cheminEnCours = null;
-
-  try {
-    const { data: existantes, error: erreurLecture } = await db
-      .from("realisations")
-      .select("id")
-      .eq("professionnel_id", professionnel.id)
-      .neq("statut", "refusee");
-
-    if (erreurLecture) {
-      throw new Error("Lecture des réalisations impossible : " + erreurLecture.message);
-    }
-
-    quotaPhotos = obtenirQuotaPhotos();
-
-    const nombreExistant = (existantes || []).length;
-    const placesRestantes = Math.max(0, quotaPhotos - nombreExistant);
-
-    if (nombreExistant + fichiers.length > quotaPhotos) {
-      throw new Error(
-        "La limite de ton forfait est de " + quotaPhotos +
-        " photos. Il te reste " + placesRestantes + " place(s). " +
-        "Choisis un forfait supérieur pour augmenter ton quota."
-      );
-    }
-
-    for (const fichier of fichiers) {
-      const extension = fichier.name.split(".").pop().toLowerCase();
-
-      const identifiantFichier = (
-        window.crypto && typeof window.crypto.randomUUID === "function"
-      )
-        ? window.crypto.randomUUID()
-        : Date.now() + "-" + Math.random().toString(36).slice(2);
-
-      const chemin =
-        professionnel.id + "/" +
-        utilisateur.id + "/" +
-        identifiantFichier + "." + extension;
-
-      cheminEnCours = chemin;
-
-      afficherMessage(
-        "photoMessage",
-        "Envoi de la photo dans le stockage sécurisé..."
-      );
-
-      const { error: erreurUpload } = await db.storage
-        .from("realisations")
-        .upload(chemin, fichier, {
-          contentType: fichier.type,
-          upsert: false
-        });
-
-      if (erreurUpload) {
-        throw new Error(
-          "BLOCAGE DU STOCKAGE DES PHOTOS : " + erreurUpload.message
-        );
-      }
-
-      afficherMessage(
-        "photoMessage",
-        "Photo téléversée. Enregistrement de la réalisation..."
-      );
-
-      const { error: erreurInsertion } = await db
-        .from("realisations")
-        .insert({
-          professionnel_id: professionnel.id,
-          photo_path: chemin,
-          description: description || "Réalisation",
-          statut: "en_attente"
-        });
-
-      if (erreurInsertion) {
-        throw new Error(
-          "BLOCAGE DE LA TABLE REALISATIONS : " +
-          erreurInsertion.message +
-          ". Le fichier a été téléversé, mais sa fiche n'a pas été enregistrée."
-        );
-      }
-
-      cheminEnCours = null;
-    }
-
-    $("photos").value = "";
-    $("description").value = "";
-
-    afficherMessage(
-      "photoMessage",
-      "Photos envoyées avec succès. Elles attendent la validation de l’administrateur.",
-      "success"
-    );
-
-    await chargerPhotos();
-
-  } catch (error) {
-    afficherMessage(
-      "photoMessage",
-      "Erreur : " + error.message,
-      "error"
-    );
-
-    console.error("Erreur détaillée pendant l'envoi des photos :", error);
-    if (cheminEnCours) {
-      console.error("Chemin du fichier concerné :", cheminEnCours);
-    }
-
-  } finally {
-    photosEnCours = false;
-    $("btnEnvoi").disabled = false;
-  }
+  $("photos").value="";
+  $("description").value="";
+  afficherMessage("photoMessage","Photos envoyées avec succès. Elles attendent la validation de l’administrateur.","success");
+  await chargerPhotos();
+ }catch(error){
+  afficherMessage("photoMessage","Erreur : "+error.message,"error");
+  console.error("Erreur détaillée pendant l'envoi des photos :",error);
+  if(cheminEnCours)console.error("Chemin du fichier concerné :",cheminEnCours);
+ }finally{
+  photosEnCours=false;
+  $("btnEnvoi").disabled=false;
+ }
 }
 
 /* DEMANDES CLIENTS */
+async function chargerDemandes(){
+ if(!professionnel||professionnel.statut!=="approuve")return;
+ const liste=$("listeDemandes");
+ liste.textContent="Chargement des demandes...";
 
-async function chargerDemandes() {
-  if (!professionnel || professionnel.statut !== "approuve") return;
+ const {data,error}=await db.from("demandes")
+  .select("id, description, quartier, statut, created_at")
+  .eq("professionnel_id",professionnel.id)
+  .eq("statut_mise_en_relation","autorisee")
+  .order("created_at",{ascending:false});
 
-  const liste = $("listeDemandes");
-  liste.textContent = "Chargement des demandes...";
+ if(error){
+  liste.textContent="Impossible de charger les demandes : "+error.message;return;
+ }
+ liste.replaceChildren();
+ if(!data||!data.length){
+  liste.textContent="Aucune demande autorisée pour le moment.";return;
+ }
 
-  const { data, error } = await db
-    .from("demandes")
-    .select("id, description, quartier, statut, created_at")
-    .eq("professionnel_id", professionnel.id)
-    .eq("statut_mise_en_relation", "autorisee")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    liste.textContent = "Impossible de charger les demandes : " + error.message;
-    return;
-  }
-
-  liste.replaceChildren();
-
-  if (!data || !data.length) {
-    liste.textContent = "Aucune demande autorisée pour le moment.";
-    return;
-  }
-
-  for (const demande of data) {
-    const bloc = document.createElement("div");
-    bloc.className = "request";
-
-    const description = document.createElement("p");
-    description.textContent = demande.description || "Demande sans description";
-
-    const quartier = document.createElement("p");
-    quartier.textContent = "Quartier : " + (demande.quartier || "Non précisé");
-
-    const statut = document.createElement("span");
-    statut.className = "status";
-    statut.textContent = "État du travail : " + (demande.statut || "Non défini");
-
-    bloc.append(description, quartier, statut);
-    liste.append(bloc);
-  }
+ for(const demande of data){
+  const bloc=document.createElement("div");
+  bloc.className="request";
+  const description=document.createElement("p");
+  description.textContent=demande.description||"Demande sans description";
+  const quartier=document.createElement("p");
+  quartier.textContent="Quartier : "+(demande.quartier||"Non précisé");
+  const statut=document.createElement("span");
+  statut.className="status";
+  statut.textContent="État du travail : "+(demande.statut||"Non défini");
+  bloc.append(description,quartier,statut);
+  liste.append(bloc);
+ }
 }
 
 /* DÉCONNEXION */
-
-async function deconnecter() {
-  await db.auth.signOut();
-
-  utilisateur = null;
-  professionnel = null;
-  forfaitChoisi = null;
-  quotaPhotos = 4;
-
-  $("espace").classList.add("hidden");
-  $("authSection").classList.remove("hidden");
-
-  afficherFormulaire("connexion");
-  afficherMessage("authMessage", "Tu es déconnecté.", "success");
+async function deconnecter(){
+ try{
+  const {error}=await db.auth.signOut();
+  if(error)throw error;
+ }catch(error){
+  afficherMessage("authMessage","Erreur lors de la déconnexion : "+error.message,"error");
+  return;
+ }
+ utilisateur=null;
+ professionnel=null;
+ $("espace").classList.add("hidden");
+ $("authSection").classList.remove("hidden");
+ afficherFormulaire("connexion");
+ afficherMessage("authMessage","Tu es déconnecté.","success");
 }
 
 /* ÉVÉNEMENTS AUTHENTIFICATION */
-
-db.auth.onAuthStateChange((event, session) => {
-  if (event === "PASSWORD_RECOVERY") {
-    afficherFormulaireReinitialisation();
-  }
-
-  if (event === "SIGNED_OUT") {
-    utilisateur = null;
-    professionnel = null;
-    forfaitChoisi = null;
-    $("espace").classList.add("hidden");
-    $("authSection").classList.remove("hidden");
-  }
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY")afficherFormulaireReinitialisation();
+ if(event==="SIGNED_OUT"){
+  utilisateur=null;
+  professionnel=null;
+  $("espace").classList.add("hidden");
+  $("authSection").classList.remove("hidden");
+ }
 });
 
 /* SESSION EXISTANTE ET LIEN DE RÉCUPÉRATION */
+(async function initialiser(){
+ const hash=window.location.hash;
+ const params=new URLSearchParams(window.location.search);
+ const lienRecuperation=hash.includes("type=recovery")||params.get("mode")==="reinitialisation";
 
-(async function initialiser() {
-  const hash = window.location.hash;
-  const params = new URLSearchParams(window.location.search);
-
-  const lienRecuperation =
-    hash.includes("type=recovery") ||
-    params.get("mode") === "reinitialisation";
-
-  const { data, error } = await db.auth.getSession();
-
-  if (error) {
-    afficherMessage("authMessage", "Impossible de vérifier la session : " + error.message, "error");
-    return;
+ const {data,error}=await db.auth.getSession();
+ if(error){
+  afficherMessage("authMessage","Impossible de vérifier la session : "+error.message,"error");return;
+ }
+ if(lienRecuperation){
+  afficherFormulaireReinitialisation();
+  if(!data.session){
+   afficherMessage("authMessage","Le lien de récupération n'a pas permis d'ouvrir une session. Demande un nouveau lien depuis « Mot de passe oublié ? ».","error");
   }
-
-  if (lienRecuperation) {
-    afficherFormulaireReinitialisation();
-
-    if (!data.session) {
-      afficherMessage(
-        "authMessage",
-        "Le lien de récupération n'a pas permis d'ouvrir une session. Demande un nouveau lien depuis « Mot de passe oublié ? ».",
-        "error"
-      );
-    }
-
-    return;
-  }
-
-  if (data.session) {
-    await chargerEspace();
-  }
+  return;
+ }
+ if(data.session)await chargerEspace();
 })();
 </script>
 </body>
