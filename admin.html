@@ -10,102 +10,318 @@
 
 <style>
 :root{
- --navy:#071b35;--blue:#0d3565;--blue2:#14569a;
- --gold:#f5bd35;--bg:#f3f6fb;--white:#fff;
- --text:#18283e;--muted:#718096;--line:#e5ebf3;
- --green:#078b56;--red:#d94343;
+ --navy:#071b35;
+ --blue:#0d3565;
+ --blue2:#14569a;
+ --gold:#f5bd35;
+ --gold2:#ffe3a0;
+ --bg:#f3f6fb;
+ --white:#fff;
+ --text:#18283e;
+ --muted:#718096;
+ --line:#e5ebf3;
+ --green:#078b56;
+ --red:#d94343;
  --shadow:0 12px 35px rgba(12,37,68,.07);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+body{
+ margin:0;
+ font-family:Inter,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
 .hidden{display:none!important}
 button,input,select{font:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-button{border:0;border-radius:10px;padding:12px 17px;background:var(--gold);color:var(--navy);font-weight:800;cursor:pointer;transition:.2s}
+button,a{ -webkit-tap-highlight-color:transparent }
+button{
+ border:0;
+ border-radius:10px;
+ padding:12px 17px;
+ background:var(--gold);
+ color:var(--navy);
+ font-weight:800;
+ cursor:pointer;
+ transition:.2s;
+}
 button:hover{filter:brightness(.96);transform:translateY(-1px)}
 button:disabled{opacity:.55;cursor:wait;transform:none}
 .primary{background:var(--blue);color:white}
 .green{background:var(--green);color:white}
 .delete{background:var(--red);color:white}
-.logout{background:#ffffff17;color:white;border:1px solid #ffffff35}
-.action-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 17px;border-radius:10px;font-weight:800}
-header{background:radial-gradient(circle at 85% 0%,#1b4b7e 0,transparent 35%),linear-gradient(120deg,#06172e,#0c3564);color:white;padding:23px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.logout{
+ background:#ffffff17;
+ color:white;
+ border:1px solid #ffffff35;
+}
+.action-link{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ text-decoration:none;
+ padding:12px 17px;
+ border-radius:10px;
+ font-weight:800;
+}
+header{
+ background:
+ radial-gradient(circle at 85% 0%,#1b4b7e 0,transparent 35%),
+ linear-gradient(120deg,#06172e,#0c3564);
+ color:white;
+ padding:23px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:18px;
+ flex-wrap:wrap;
+}
 .brand{display:flex;align-items:center;gap:13px}
-.logo-icon{width:49px;height:49px;display:grid;place-items:center;background:var(--gold);color:var(--navy);border-radius:15px;font-size:29px;font-weight:900;box-shadow:0 5px 15px #0003}
+.logo-icon{
+ width:49px;height:49px;
+ display:grid;place-items:center;
+ background:var(--gold);
+ color:var(--navy);
+ border-radius:15px;
+ font-size:29px;
+ font-weight:900;
+ box-shadow:0 5px 15px #0003;
+}
 header h1{margin:0;font-size:25px;letter-spacing:-1px}
 header h1 span{color:var(--gold)}
 header p{margin:5px 0 0;color:#c8d9ed;font-size:13px}
-.header-label{padding:10px 15px;border:1px solid #ffffff38;background:#ffffff12;border-radius:30px;font-size:13px}
+.header-label{
+ padding:10px 15px;
+ border:1px solid #ffffff38;
+ background:#ffffff12;
+ border-radius:30px;
+ font-size:13px;
+}
 main{max-width:1450px;margin:auto;padding:28px 4% 60px}
-.login-panel{max-width:460px;margin:65px auto;background:white;padding:35px;border-radius:22px;box-shadow:var(--shadow)}
-.login-icon{width:65px;height:65px;display:grid;place-items:center;border-radius:19px;background:#fff3d2;font-size:30px;margin-bottom:18px}
+.login-panel{
+ max-width:460px;
+ margin:65px auto;
+ background:white;
+ padding:35px;
+ border-radius:22px;
+ box-shadow:var(--shadow);
+}
+.login-icon{
+ width:65px;height:65px;
+ display:grid;place-items:center;
+ border-radius:19px;
+ background:#fff3d2;
+ font-size:30px;
+ margin-bottom:18px;
+}
 h2{font-size:23px;letter-spacing:-.5px;color:var(--navy);margin:0 0 10px}
 h3{color:var(--navy)}
 .muted{color:var(--muted);font-size:14px;line-height:1.65}
-input,select{display:block;width:100%;padding:13px 14px;margin:8px 0;border:1px solid #dce4ef;border-radius:10px;background:#fff;color:var(--text);font-size:14px}
-input:focus,select:focus{outline:2px solid #b9d2f0;border-color:var(--blue2)}
+input,select{
+ display:block;
+ width:100%;
+ padding:13px 14px;
+ margin:8px 0;
+ border:1px solid #dce4ef;
+ border-radius:10px;
+ background:#fff;
+ color:var(--text);
+ font-size:14px;
+}
+input:focus,select:focus{
+ outline:2px solid #b9d2f0;
+ border-color:var(--blue2);
+}
 #message{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
-.dashboard-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:24px;padding:27px;border-radius:20px;color:white;background:radial-gradient(circle at 95% 0%,#285d94 0,transparent 35%),linear-gradient(115deg,#08264b,#104b83);box-shadow:var(--shadow)}
+.dashboard-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ flex-wrap:wrap;
+ margin-bottom:24px;
+ padding:27px;
+ border-radius:20px;
+ color:white;
+ background:
+ radial-gradient(circle at 95% 0%,#285d94 0,transparent 35%),
+ linear-gradient(115deg,#08264b,#104b83);
+ box-shadow:var(--shadow);
+}
 .dashboard-heading h2{color:white;font-size:27px;margin-bottom:7px}
 .dashboard-heading p{color:#d2e1f2;margin:0}
-.dashboard-heading .eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:900;text-transform:uppercase;margin-bottom:9px}
+.dashboard-heading .eyebrow{
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:2px;
+ font-weight:900;
+ text-transform:uppercase;
+ margin-bottom:9px;
+}
 .dashboard-heading .logout{margin:0}
-.quick-nav{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
-.quick-nav a{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;background:white;border:1px solid var(--line);color:var(--blue);border-radius:11px;font-size:13px;font-weight:800;text-decoration:none;box-shadow:0 3px 12px #00000005}
+.quick-nav{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-bottom:24px;
+}
+.quick-nav a{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ padding:11px 15px;
+ background:white;
+ border:1px solid var(--line);
+ color:var(--blue);
+ border-radius:11px;
+ font-size:13px;
+ font-weight:800;
+ text-decoration:none;
+ box-shadow:0 3px 12px #00000005;
+}
 .quick-nav a:hover{border-color:var(--gold)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 25px}
-.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.stat:after{content:"";position:absolute;width:85px;height:85px;right:-24px;bottom:-35px;border-radius:50%;background:#f8e7b6;opacity:.4}
-.stat .symbol{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#fff4d7;font-size:22px}
-.stat strong{display:block;font-size:32px;color:var(--navy);margin:15px 0 4px}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:16px;
+ margin:0 0 25px;
+}
+.stat{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:17px;
+ padding:21px;
+ box-shadow:var(--shadow);
+ position:relative;
+ overflow:hidden;
+}
+.stat:after{
+ content:"";
+ position:absolute;
+ width:85px;height:85px;
+ right:-24px;bottom:-35px;
+ border-radius:50%;
+ background:#f8e7b6;
+ opacity:.4;
+}
+.stat .symbol{
+ width:43px;height:43px;
+ display:grid;place-items:center;
+ border-radius:13px;
+ background:#fff4d7;
+ font-size:22px;
+}
+.stat strong{
+ display:block;
+ font-size:32px;
+ color:var(--navy);
+ margin:15px 0 4px;
+}
 .stat span{font-size:13px;color:var(--muted)}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:25px;margin-bottom:23px;box-shadow:var(--shadow);scroll-margin-top:20px}
-.section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.panel{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:18px;
+ padding:25px;
+ margin-bottom:23px;
+ box-shadow:var(--shadow);
+ scroll-margin-top:20px;
+}
+.section-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+ margin-bottom:20px;
+}
 .section-heading h2{margin:0 0 6px}
 .section-heading p{margin:0}
-.section-icon{display:inline-grid;place-items:center;width:39px;height:39px;background:#fff3d3;border-radius:12px;margin-right:8px;font-size:20px;vertical-align:middle}
-.pro{background:#fff;padding:21px;margin:15px 0;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px}
+.section-icon{
+ display:inline-grid;
+ place-items:center;
+ width:39px;height:39px;
+ background:#fff3d3;
+ border-radius:12px;
+ margin-right:8px;
+ font-size:20px;
+ vertical-align:middle;
+}
+.pro{
+ background:#fff;
+ padding:21px;
+ margin:15px 0;
+ border:1px solid var(--line);
+ border-left:4px solid var(--gold);
+ border-radius:14px;
+}
 .pro h3{margin:0 0 12px;font-size:18px}
-.pro label{display:block;font-size:12px;font-weight:800;color:#62748b;margin-top:10px}
+.pro label{
+ display:block;
+ font-size:12px;
+ font-weight:800;
+ color:#62748b;
+ margin-top:10px;
+}
 .pro input,.pro select{margin:5px 0}
 .pro p{line-height:1.6;overflow-wrap:anywhere;font-size:14px}
-.status-label{display:inline-block;padding:7px 11px;border-radius:30px;background:#e8f1ff;color:var(--blue);font-size:11px;font-weight:900;margin:4px 3px 8px 0}
+.status-label{
+ display:inline-block;
+ padding:7px 11px;
+ border-radius:30px;
+ background:#e8f1ff;
+ color:var(--blue);
+ font-size:11px;
+ font-weight:900;
+ margin:4px 3px 8px 0;
+}
 .status-pending{background:#fff3cd;color:#856000}
 .status-approved{background:#d9f7e8;color:#08753c}
 .status-refused{background:#fee2e2;color:#b91c1c}
 .status-contact{background:#e0edff;color:#104b89}
-.empty{text-align:center;padding:30px 18px;color:var(--muted);background:#f7f9fc;border:1px dashed #d9e2ee;border-radius:13px}
-.payment-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
-.payment-actions button{flex:1 1 180px}
-.payment-note{background:#fff7e5;border:1px solid #f5d995;border-radius:12px;padding:14px;color:#805500;font-size:13px;line-height:1.6;margin-bottom:18px}
-.payment-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px;margin-top:12px}
-.payment-details p{margin:4px 0}
-.payment-details strong{color:var(--navy)}
-.filter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:15px}
-.filter-row select{max-width:260px;margin:0}
+.empty{
+ text-align:center;
+ padding:30px 18px;
+ color:var(--muted);
+ background:#f7f9fc;
+ border:1px dashed #d9e2ee;
+ border-radius:13px;
+}
 hr{border:0;border-top:1px solid var(--line);margin:24px 0}
-footer{background:var(--navy);color:white;padding:25px;text-align:center;font-size:13px}
+footer{
+ background:var(--navy);
+ color:white;
+ padding:25px;
+ text-align:center;
+ font-size:13px;
+}
 footer strong{color:var(--gold)}
 footer p{color:#b9cbe0}
 @media(max-width:750px){
- header{padding:17px}header h1{font-size:22px}
+ header{padding:17px}
+ header h1{font-size:22px}
  main{padding:18px 12px 40px}
  .dashboard-heading{padding:22px}
  .dashboard-heading h2{font-size:23px}
  .stats{grid-template-columns:1fr 1fr;gap:10px}
- .stat{padding:15px}.stat strong{font-size:27px}.stat span{font-size:12px}
- .panel{padding:17px}.login-panel{margin:30px 12px;padding:23px}
+ .stat{padding:15px}
+ .stat strong{font-size:27px}
+ .stat span{font-size:12px}
+ .panel{padding:17px}
+ .login-panel{margin:30px 12px;padding:23px}
  .section-heading{align-items:flex-start}
  .quick-nav{display:grid;grid-template-columns:1fr 1fr}
  .quick-nav a{justify-content:center;text-align:center;padding:12px 8px}
- .payment-details{grid-template-columns:1fr}
 }
-@media(max-width:390px){.stats{grid-template-columns:1fr}.quick-nav{grid-template-columns:1fr}}
+@media(max-width:390px){
+ .stats{grid-template-columns:1fr}
+ .quick-nav{grid-template-columns:1fr}
+}
 </style>
 </head>
 
 <body>
+
 <header>
  <div class="brand">
   <div class="logo-icon">⌂</div>
@@ -118,6 +334,7 @@ footer p{color:#b9cbe0}
 </header>
 
 <main>
+
  <section id="login" class="login-panel">
   <div class="login-icon">🔐</div>
   <p class="muted" style="font-weight:900;letter-spacing:1px">ACCÈS SÉCURISÉ</p>
@@ -134,11 +351,12 @@ footer p{color:#b9cbe0}
  </section>
 
  <section id="dashboard" class="hidden">
+
   <div class="dashboard-heading">
    <div>
     <div class="eyebrow">Administration générale</div>
     <h2>Votre espace de pilotage</h2>
-    <p>Gérez les professionnels, les abonnements, les demandes et les réalisations de SERVICE KIN.</p>
+    <p>Gérez les professionnels, les demandes et les réalisations de SERVICE KIN.</p>
    </div>
    <button class="logout" id="logoutBtn">↪ Déconnexion</button>
   </div>
@@ -146,16 +364,27 @@ footer p{color:#b9cbe0}
   <nav class="quick-nav">
    <a href="#overview">📊 Vue d'ensemble</a>
    <a href="#professionalsSection">👷 Professionnels</a>
-   <a href="#paymentsSection">💳 Paiements</a>
    <a href="#demandesSection">📩 Demandes clients</a>
    <a href="#photosSection">📸 Gestion des photos</a>
   </nav>
 
   <section id="overview">
    <div class="stats">
-    <div class="stat"><div class="symbol">👷</div><strong id="count">0</strong><span>Professionnels inscrits</span></div>
-    <div class="stat"><div class="symbol">📩</div><strong id="demandesCount">0</strong><span>Demandes reçues</span></div>
-    <div class="stat"><div class="symbol">⏳</div><strong id="pendingCount">0</strong><span>Demandes nouvelles</span></div>
+    <div class="stat">
+     <div class="symbol">👷</div>
+     <strong id="count">0</strong>
+     <span>Professionnels inscrits</span>
+    </div>
+    <div class="stat">
+     <div class="symbol">📩</div>
+     <strong id="demandesCount">0</strong>
+     <span>Demandes reçues</span>
+    </div>
+    <div class="stat">
+     <div class="symbol">⏳</div>
+     <strong id="pendingCount">0</strong>
+     <span>Demandes nouvelles</span>
+    </div>
    </div>
   </section>
 
@@ -168,31 +397,6 @@ footer p{color:#b9cbe0}
     <button class="primary" id="refreshBtn">↻ Actualiser</button>
    </div>
    <div id="professionals">Chargement...</div>
-  </section>
-
-  <section class="panel" id="paymentsSection">
-   <div class="section-heading">
-    <div>
-     <h2><span class="section-icon">💳</span>Gestion des abonnements et paiements</h2>
-     <p class="muted">Consultez les demandes Mobile Money et vérifiez les transactions avant toute activation.</p>
-    </div>
-    <button class="primary" id="refreshPaymentsBtn">↻ Actualiser</button>
-   </div>
-   <div class="payment-note">
-    <strong>Important :</strong> une demande enregistrée n'est pas une preuve de paiement.
-    Vérifiez la transaction auprès du canal Mobile Money ou du compte marchand SERVICE KIN
-    avant de cliquer sur « Valider le paiement ». La validation active le forfait pour 30 jours.
-   </div>
-   <div class="filter-row">
-    <label for="paymentFilter"><strong>Afficher :</strong></label>
-    <select id="paymentFilter">
-     <option value="tous">Toutes les demandes</option>
-     <option value="en_attente">En attente</option>
-     <option value="valide">Paiements validés</option>
-     <option value="refuse">Paiements refusés</option>
-    </select>
-   </div>
-   <div id="payments">Chargement des demandes de paiement...</div>
   </section>
 
   <section class="panel" id="demandesSection">
@@ -215,6 +419,7 @@ footer p{color:#b9cbe0}
    </div>
    <a class="action-link primary" href="admin-photos.html">Ouvrir la gestion des photos →</a>
   </section>
+
  </section>
 </main>
 
@@ -225,11 +430,10 @@ footer p{color:#b9cbe0}
 </footer>
 
 <script>
-/* CONFIGURATION SUPABASE */
 const SUPABASE_URL = "https://ikhjunfdqjnhonxisjeh.supabase.co";
-const SUPABASE_KEY = "sb_publishable_afY2FCUMd8FevvoqJ9v9Jrg_AvGeY0hE";
+const SUPABASE_KEY = "sb_publishable_afY2FCUMd8FevvoqJv9Jrg_AvGeY0hE";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const login = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");
@@ -237,15 +441,14 @@ const message = document.getElementById("message");
 
 let adminUserId = null;
 let professionnelsEnMemoire = [];
-let paiementsEnMemoire = [];
 
-function afficherMessage(texte, erreur=false){
- message.textContent = texte;
- message.style.color = erreur ? "#dc2626" : "#078b49";
+function afficherMessage(texte,erreur=false){
+ message.textContent=texte;
+ message.style.color=erreur?"#dc2626":"#078b49";
 }
 
 function statutProfessionnel(statut){
- const valeurs = {
+ const valeurs={
   approuve:["Approuvé","status-approved"],
   en_attente:["En attente","status-pending"],
   refuse:["Refusé","status-refused"]
@@ -254,7 +457,7 @@ function statutProfessionnel(statut){
 }
 
 function statutMiseEnRelation(statut){
- const valeurs = {
+ const valeurs={
   en_attente:["En attente de décision","status-pending"],
   autorisee:["Mise en relation autorisée","status-approved"],
   refusee:["Mise en relation refusée","status-refused"]
@@ -262,42 +465,19 @@ function statutMiseEnRelation(statut){
  return valeurs[statut] || ["Non défini","status-pending"];
 }
 
-function dateLisible(date){
- if(!date) return "Non renseignée";
- const valeur = new Date(date);
- if(Number.isNaN(valeur.getTime())) return "Non renseignée";
- return valeur.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"});
-}
-
-function statutPaiement(statut){
- const valeurs = {
-  en_attente:["En attente de vérification","status-pending"],
-  valide:["Paiement validé","status-approved"],
-  refuse:["Paiement refusé","status-refused"]
+function statutDemande(statut){
+ const valeurs={
+  nouvelle:"Nouvelle",
+  "contactée":"Contactée",
+  en_cours:"En cours",
+  terminée:"Terminée",
+  annulée:"Annulée"
  };
- return valeurs[statut] || ["Statut inconnu","status-pending"];
-}
-
-function nomForfait(plan){
- const valeurs = {
-  gratuit:"Gratuit",
-  premium_pro:"Premium Pro",
-  premium_pro_plus:"Premium Pro Plus"
- };
- return valeurs[plan] || plan || "Forfait non précisé";
-}
-
-function nomOperateur(operateur){
- const valeurs = {
-  mpesa:"M-Pesa (Vodacom)",
-  airtel_money:"Airtel Money",
-  orange_money:"Orange Money"
- };
- return valeurs[operateur] || operateur || "Non précisé";
+ return valeurs[statut] || statut || "Nouvelle";
 }
 
 async function openDashboard(){
- const {data:{user},error:userError} = await db.auth.getUser();
+ const {data:{user},error:userError}=await db.auth.getUser();
 
  if(userError || !user){
   login.classList.remove("hidden");
@@ -305,13 +485,13 @@ async function openDashboard(){
   return;
  }
 
- const {data:admin,error} = await db
+ const {data:admin,error}=await db
   .from("admins")
   .select("role")
   .eq("id",user.id)
   .maybeSingle();
 
- if(error || !admin || admin.role !== "owner"){
+ if(error || !admin || admin.role!=="owner"){
   afficherMessage("Accès réservé au propriétaire. Vérifiez les droits de ce compte.",true);
   await db.auth.signOut();
   login.classList.remove("hidden");
@@ -319,53 +499,52 @@ async function openDashboard(){
   return;
  }
 
- adminUserId = user.id;
+ adminUserId=user.id;
  login.classList.add("hidden");
  dashboard.classList.remove("hidden");
 
- await loadProfessionals();
- await Promise.all([loadDemandes(),loadPayments()]);
+ await Promise.all([loadProfessionals(),loadDemandes()]);
 }
 
-/* GESTION DES PROFESSIONNELS */
+/* PROFESSIONNELS */
 async function loadProfessionals(){
- const area = document.getElementById("professionals");
- area.textContent = "Chargement des professionnels...";
+ const area=document.getElementById("professionals");
+ area.textContent="Chargement des professionnels...";
 
- const {data,error} = await db
+ const {data,error}=await db
   .from("professionnels")
   .select("id,nom,metier,quartier,telephone,services,statut,created_at,user_id")
   .order("created_at",{ascending:false});
 
  if(error){
-  area.textContent = "Erreur de chargement : " + error.message;
+  area.textContent="Erreur de chargement : "+error.message;
   return;
  }
 
- professionnelsEnMemoire = data || [];
- document.getElementById("count").textContent = professionnelsEnMemoire.length;
+ professionnelsEnMemoire=data || [];
+ document.getElementById("count").textContent=professionnelsEnMemoire.length;
  area.replaceChildren();
 
  if(!professionnelsEnMemoire.length){
-  area.innerHTML = '<div class="empty">Aucun professionnel inscrit.</div>';
+  area.innerHTML='<div class="empty">Aucun professionnel inscrit.</div>';
   return;
  }
 
  professionnelsEnMemoire.forEach(p=>{
-  const card = document.createElement("div");
-  card.className = "pro";
+  const card=document.createElement("div");
+  card.className="pro";
 
-  const title = document.createElement("h3");
-  title.textContent = "👤 " + (p.nom || "Sans nom");
+  const title=document.createElement("h3");
+  title.textContent="👤 "+(p.nom || "Sans nom");
   card.appendChild(title);
 
-  const statusInfo = statutProfessionnel(p.statut);
-  const badge = document.createElement("span");
-  badge.className = "status-label " + statusInfo[1];
-  badge.textContent = statusInfo[0];
+  const statusInfo=statutProfessionnel(p.statut);
+  const badge=document.createElement("span");
+  badge.className="status-label "+statusInfo[1];
+  badge.textContent=statusInfo[0];
   card.appendChild(badge);
 
-  const fields = [
+  const fields=[
    ["nom","Nom du professionnel"],
    ["metier","Métier"],
    ["quartier","Commune ou quartier"],
@@ -374,48 +553,48 @@ async function loadProfessionals(){
   ];
 
   fields.forEach(([field,labelText])=>{
-   const label = document.createElement("label");
-   label.textContent = labelText;
-   const input = document.createElement("input");
-   input.value = p[field] || "";
-   input.dataset.field = field;
+   const label=document.createElement("label");
+   label.textContent=labelText;
+   const input=document.createElement("input");
+   input.value=p[field] || "";
+   input.dataset.field=field;
    label.appendChild(input);
    card.appendChild(label);
   });
 
-  const statusLabel = document.createElement("label");
-  statusLabel.textContent = "Validation du professionnel";
+  const statusLabel=document.createElement("label");
+  statusLabel.textContent="Validation du professionnel";
 
-  const statusSelect = document.createElement("select");
+  const statusSelect=document.createElement("select");
   [
    ["en_attente","En attente"],
    ["approuve","Approuvé"],
    ["refuse","Refusé"]
   ].forEach(([value,label])=>{
-   const option = document.createElement("option");
-   option.value = value;
-   option.textContent = label;
+   const option=document.createElement("option");
+   option.value=value;
+   option.textContent=label;
    statusSelect.appendChild(option);
   });
-  statusSelect.value = p.statut || "en_attente";
+  statusSelect.value=p.statut || "en_attente";
   statusLabel.appendChild(statusSelect);
   card.appendChild(statusLabel);
 
-  const account = document.createElement("p");
-  account.className = "muted";
-  account.textContent = p.user_id
-   ? "Compte professionnel associé."
-   : "Aucun compte utilisateur associé pour le moment.";
+  const account=document.createElement("p");
+  account.className="muted";
+  account.textContent=p.user_id
+   ?"Compte professionnel associé."
+   :"Aucun compte utilisateur associé pour le moment.";
   card.appendChild(account);
 
-  const save = document.createElement("button");
-  save.className = "primary";
-  save.textContent = "Enregistrer les modifications";
+  const save=document.createElement("button");
+  save.className="primary";
+  save.textContent="Enregistrer les modifications";
 
-  save.onclick = async()=>{
-   const changes = {statut:statusSelect.value};
+  save.onclick=async()=>{
+   const changes={statut:statusSelect.value};
    card.querySelectorAll("input").forEach(input=>{
-    changes[input.dataset.field] = input.value.trim();
+    changes[input.dataset.field]=input.value.trim();
    });
 
    if(!changes.nom || !changes.metier){
@@ -423,371 +602,190 @@ async function loadProfessionals(){
     return;
    }
 
-   save.disabled = true;
-   save.textContent = "Enregistrement...";
+   save.disabled=true;
+   save.textContent="Enregistrement...";
 
-   const {error} = await db
+   const {error}=await db
     .from("professionnels")
     .update(changes)
     .eq("id",p.id);
 
    if(error){
-    alert("Erreur : " + error.message);
+    alert("Erreur : "+error.message);
    }else{
     alert("Profil professionnel mis à jour.");
     await loadProfessionals();
    }
 
-   save.disabled = false;
-   save.textContent = "Enregistrer les modifications";
+   save.disabled=false;
+   save.textContent="Enregistrer les modifications";
   };
   card.appendChild(save);
 
-  const del = document.createElement("button");
-  del.className = "delete";
-  del.style.marginLeft = "8px";
-  del.textContent = "Supprimer";
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="Supprimer";
 
-  del.onclick = async()=>{
-   if(!confirm("Attention : voulez-vous vraiment supprimer ce professionnel ?")) return;
+  del.onclick=async()=>{
+   if(!confirm("Attention : voulez-vous vraiment supprimer ce professionnel ?"))return;
 
-   del.disabled = true;
-   const {error} = await db.from("professionnels").delete().eq("id",p.id);
+   del.disabled=true;
+   const {error}=await db.from("professionnels").delete().eq("id",p.id);
 
    if(error){
-    alert("Erreur : " + error.message);
+    alert("Erreur : "+error.message);
    }else{
     alert("Professionnel supprimé.");
     await loadProfessionals();
     await loadDemandes();
-    await loadPayments();
    }
-   del.disabled = false;
+   del.disabled=false;
   };
   card.appendChild(del);
   area.appendChild(card);
  });
 }
 
-/* GESTION DES PAIEMENTS */
-async function loadPayments(){
- const area = document.getElementById("payments");
- area.textContent = "Chargement des demandes de paiement...";
-
- const {data,error} = await db
-  .from("paiements_professionnels")
-  .select("id,professionnel_id,plan,montant,devise,moyen_paiement,reference_transaction,statut,date_soumission,date_validation,created_at")
-  .order("created_at",{ascending:false});
-
- if(error){
-  area.replaceChildren();
-  const errorBox = document.createElement("div");
-  errorBox.className = "empty";
-  errorBox.textContent = "Impossible de charger les paiements : " + error.message +
-   " Vérifiez que la table existe et que les droits de lecture administrateur sont configurés dans Supabase.";
-  area.appendChild(errorBox);
-  return;
- }
-
- paiementsEnMemoire = data || [];
- afficherPaiements();
-}
-
-function afficherPaiements(){
- const area = document.getElementById("payments");
- const filtre = document.getElementById("paymentFilter").value;
- area.replaceChildren();
-
- const paiements = filtre === "tous"
-  ? paiementsEnMemoire
-  : paiementsEnMemoire.filter(p=>p.statut === filtre);
-
- const enAttente = paiementsEnMemoire.filter(p=>p.statut === "en_attente").length;
-
- const summary = document.createElement("p");
- summary.className = "muted";
- summary.textContent = paiementsEnMemoire.length + " demande(s) enregistrée(s) au total — " +
-  enAttente + " en attente de vérification.";
- area.appendChild(summary);
-
- if(!paiements.length){
-  const empty = document.createElement("div");
-  empty.className = "empty";
-  empty.textContent = filtre === "tous"
-   ? "Aucune demande de paiement trouvée."
-   : "Aucune demande correspondant à ce filtre.";
-  area.appendChild(empty);
-  return;
- }
-
- paiements.forEach(p=>{
-  const card = document.createElement("div");
-  card.className = "pro";
-
-  const professionnel = professionnelsEnMemoire.find(
-   pro=>String(pro.id) === String(p.professionnel_id)
-  );
-
-  const title = document.createElement("h3");
-  title.textContent = "💳 " + (professionnel?.nom || "Professionnel non retrouvé");
-  card.appendChild(title);
-
-  const badgeInfo = statutPaiement(p.statut);
-  const badge = document.createElement("span");
-  badge.className = "status-label " + badgeInfo[1];
-  badge.textContent = badgeInfo[0];
-  card.appendChild(badge);
-
-  const details = document.createElement("div");
-  details.className = "payment-details";
-
-  const infos = [
-   ["Forfait",nomForfait(p.plan)],
-   ["Montant",((p.montant ?? "Non précisé") + " " + (p.devise || "")).trim()],
-   ["Opérateur",nomOperateur(p.moyen_paiement)],
-   ["Référence de transaction",p.reference_transaction || "Non renseignée"],
-   ["Téléphone du profil professionnel",professionnel?.telephone || "Non renseigné"],
-   ["Métier",professionnel?.metier || "Non renseigné"],
-   ["Date de demande",dateLisible(p.date_soumission || p.created_at)],
-   ["Date de validation",dateLisible(p.date_validation)]
-  ];
-
-  infos.forEach(([label,value])=>{
-   const item = document.createElement("p");
-   const strong = document.createElement("strong");
-   strong.textContent = label + " : ";
-   item.appendChild(strong);
-   item.appendChild(document.createTextNode(value));
-   details.appendChild(item);
-  });
-
-  card.appendChild(details);
-
-  const idInfo = document.createElement("p");
-  idInfo.className = "muted";
-  idInfo.textContent = "Identifiant de la demande : " + p.id;
-  card.appendChild(idInfo);
-
-  if(p.statut === "en_attente"){
-   const help = document.createElement("p");
-   help.className = "muted";
-   help.textContent = "Vérifiez la réception réelle de l'argent et la référence auprès de l'opérateur avant de prendre une décision.";
-   card.appendChild(help);
-
-   const actions = document.createElement("div");
-   actions.className = "payment-actions";
-
-   const validate = document.createElement("button");
-   validate.className = "green";
-   validate.textContent = "✓ Valider le paiement";
-
-   const refuse = document.createElement("button");
-   refuse.className = "delete";
-   refuse.textContent = "✕ Refuser le paiement";
-
-   validate.onclick = ()=>traiterPaiement(p,"valide",validate,refuse);
-   refuse.onclick = ()=>traiterPaiement(p,"refuse",validate,refuse);
-
-   actions.appendChild(validate);
-   actions.appendChild(refuse);
-   card.appendChild(actions);
-  }
-
-  area.appendChild(card);
- });
-}
-
-async function traiterPaiement(p,nouveauStatut,btnValider,btnRefuser){
- if(nouveauStatut !== "valide" && nouveauStatut !== "refuse") return;
-
- const professionnel = professionnelsEnMemoire.find(
-  pro=>String(pro.id) === String(p.professionnel_id)
- );
-
- if(nouveauStatut === "valide"){
-  const confirmation =
-   "Confirmez-vous avoir vérifié et reçu le paiement ?\n\n" +
-   "Professionnel : " + (professionnel?.nom || "Non retrouvé") + "\n" +
-   "Forfait : " + nomForfait(p.plan) + "\n" +
-   "Montant : " + (p.montant ?? "Non précisé") + " " + (p.devise || "") + "\n" +
-   "Référence : " + (p.reference_transaction || "Non renseignée") +
-   "\n\nLa validation activera le forfait pour 30 jours.";
-  if(!confirm(confirmation)) return;
- }else{
-  if(!confirm("Voulez-vous vraiment refuser cette demande de paiement ?\n\nCette action n'activera pas l'abonnement.")) return;
- }
-
- btnValider.disabled = true;
- btnRefuser.disabled = true;
-
- const {data,error} = await db
-  .from("paiements_professionnels")
-  .update({statut:nouveauStatut})
-  .eq("id",p.id)
-  .eq("statut","en_attente")
-  .select("id,statut")
-  .maybeSingle();
-
- if(error){
-  alert("La modification n'a pas été effectuée.\n\nDétail : " + error.message +
-   "\n\nVérifiez les droits du compte propriétaire dans Supabase.");
-  btnValider.disabled = false;
-  btnRefuser.disabled = false;
-  return;
- }
-
- if(!data){
-  alert("Aucune modification effectuée. Cette demande a peut-être déjà été traitée ou votre compte ne dispose pas du droit de validation.");
-  await loadPayments();
-  return;
- }
-
- alert(nouveauStatut === "valide"
-  ? "Paiement validé. Le forfait a été transmis à Supabase pour activation."
-  : "Demande de paiement refusée.");
-
- await loadProfessionals();
- await loadPayments();
-}
-
 /* DEMANDES CLIENTS */
 async function loadDemandes(){
- const area = document.getElementById("demandes");
- area.textContent = "Chargement des demandes...";
+ const area=document.getElementById("demandes");
+ area.textContent="Chargement des demandes...";
 
- const {data,error} = await db
+ const {data,error}=await db
   .from("demandes")
   .select("id,client_nom,telephone,quartier,description,professionnel_id,statut,statut_mise_en_relation,created_at")
   .order("created_at",{ascending:false});
 
  if(error){
-  area.textContent = "Erreur de chargement : " + error.message;
+  area.textContent="Erreur de chargement : "+error.message;
   return;
  }
 
- const demandes = data || [];
- document.getElementById("demandesCount").textContent = demandes.length;
- const nouvelles = demandes.filter(d=>!d.statut || d.statut === "nouvelle").length;
- document.getElementById("pendingCount").textContent = nouvelles;
+ const demandes=data || [];
+ document.getElementById("demandesCount").textContent=demandes.length;
+ const nouvelles=demandes.filter(d=>!d.statut || d.statut==="nouvelle").length;
+ document.getElementById("pendingCount").textContent=nouvelles;
 
  area.replaceChildren();
 
  if(!demandes.length){
-  area.innerHTML = '<div class="empty">Aucune demande reçue pour le moment.</div>';
+  area.innerHTML='<div class="empty">Aucune demande reçue pour le moment.</div>';
   return;
  }
 
  demandes.forEach(d=>{
-  const card = document.createElement("div");
-  card.className = "pro";
+  const card=document.createElement("div");
+  card.className="pro";
 
-  const title = document.createElement("h3");
-  title.textContent = "👤 " + (d.client_nom || "Client");
+  const title=document.createElement("h3");
+  title.textContent="👤 "+(d.client_nom || "Client");
   card.appendChild(title);
 
-  const details = document.createElement("p");
-  details.textContent = "Téléphone : " + (d.telephone || "Non précisé") +
-   " | Quartier : " + (d.quartier || "Non précisé");
+  const details=document.createElement("p");
+  details.textContent="Téléphone : "+(d.telephone || "Non précisé")+
+   " | Quartier : "+(d.quartier || "Non précisé");
   card.appendChild(details);
 
-  const description = document.createElement("p");
-  description.textContent = "Demande : " + (d.description || "Non précisée");
+  const description=document.createElement("p");
+  description.textContent="Demande : "+(d.description || "Non précisée");
   card.appendChild(description);
 
-  const professionnel = professionnelsEnMemoire.find(
-   p=>String(p.id) === String(d.professionnel_id)
+  const professionnel=professionnelsEnMemoire.find(
+   p=>String(p.id)===String(d.professionnel_id)
   );
 
-  const proInfo = document.createElement("p");
-  proInfo.textContent = "Professionnel demandé : " +
-   (professionnel ? professionnel.nom + " (" + professionnel.metier + ")" :
+  const proInfo=document.createElement("p");
+  proInfo.textContent="Professionnel demandé : "+
+   (professionnel ? professionnel.nom+" ("+professionnel.metier+")" :
    (d.professionnel_id ? "Professionnel associé non retrouvé" : "Aucun professionnel précisé"));
   card.appendChild(proInfo);
 
-  const relationInfo = statutMiseEnRelation(d.statut_mise_en_relation);
-  const relationBadge = document.createElement("span");
-  relationBadge.className = "status-label " + relationInfo[1];
-  relationBadge.textContent = relationInfo[0];
+  const relationInfo=statutMiseEnRelation(d.statut_mise_en_relation);
+  const relationBadge=document.createElement("span");
+  relationBadge.className="status-label "+relationInfo[1];
+  relationBadge.textContent=relationInfo[0];
   card.appendChild(relationBadge);
 
-  const relationHelp = document.createElement("p");
-  relationHelp.className = "muted";
-  relationHelp.textContent = "Décide ici si SERVICE KIN peut mettre le client en relation avec le professionnel. Cette décision est distincte du suivi de la demande.";
+  const relationHelp=document.createElement("p");
+  relationHelp.className="muted";
+  relationHelp.textContent="Décide ici si SERVICE KIN peut mettre le client en relation avec le professionnel. Cette décision est distincte du suivi de la demande.";
   card.appendChild(relationHelp);
 
-  const authorize = document.createElement("button");
-  authorize.className = "green";
-  authorize.textContent = "Autoriser la mise en relation";
+  const authorize=document.createElement("button");
+  authorize.className="green";
+  authorize.textContent="Autoriser la mise en relation";
 
-  const refuse = document.createElement("button");
-  refuse.className = "delete";
-  refuse.textContent = "Refuser la mise en relation";
+  const refuse=document.createElement("button");
+  refuse.className="delete";
+  refuse.textContent="Refuser la mise en relation";
 
-  const reset = document.createElement("button");
-  reset.textContent = "Remettre en attente";
+  const reset=document.createElement("button");
+  reset.textContent="Remettre en attente";
 
-  const proApproved = professionnel && professionnel.statut === "approuve";
-  authorize.disabled = !proApproved || d.statut_mise_en_relation === "autorisee";
-  refuse.disabled = d.statut_mise_en_relation === "refusee";
-  reset.disabled = !d.statut_mise_en_relation || d.statut_mise_en_relation === "en_attente";
+  const proApproved=professionnel && professionnel.statut==="approuve";
+  authorize.disabled=!proApproved || d.statut_mise_en_relation==="autorisee";
+  refuse.disabled=d.statut_mise_en_relation==="refusee";
+  reset.disabled=!d.statut_mise_en_relation || d.statut_mise_en_relation==="en_attente";
 
   if(!proApproved){
-   const warning = document.createElement("p");
-   warning.className = "muted";
-   warning.textContent = "La mise en relation ne peut pas être autorisée : le professionnel associé est introuvable ou n'est pas encore approuvé.";
+   const warning=document.createElement("p");
+   warning.className="muted";
+   warning.textContent="La mise en relation ne peut pas être autorisée : le professionnel associé est introuvable ou n'est pas encore approuvé.";
    card.appendChild(warning);
   }
 
   async function decisionMiseEnRelation(nouveauStatut){
-   const confirmation = nouveauStatut === "autorisee"
-    ? "Confirmer l'autorisation de mise en relation ?"
-    : nouveauStatut === "refusee"
-    ? "Confirmer le refus de mise en relation ?"
-    : "Remettre cette demande en attente ?";
+   const confirmation=nouveauStatut==="autorisee"
+    ?"Confirmer l'autorisation de mise en relation ?"
+    :nouveauStatut==="refusee"
+    ?"Confirmer le refus de mise en relation ?"
+    :"Remettre cette demande en attente ?";
 
-   if(!confirm(confirmation)) return;
+   if(!confirm(confirmation))return;
 
-   authorize.disabled = true;
-   refuse.disabled = true;
-   reset.disabled = true;
+   authorize.disabled=true;
+   refuse.disabled=true;
+   reset.disabled=true;
 
-   const changes = {
+   const changes={
     statut_mise_en_relation:nouveauStatut,
-    mise_en_relation_decidee_le:nouveauStatut === "en_attente" ? null : new Date().toISOString(),
-    mise_en_relation_decidee_par:nouveauStatut === "en_attente" ? null : adminUserId
+    mise_en_relation_decidee_le:nouveauStatut==="en_attente"?null:new Date().toISOString(),
+    mise_en_relation_decidee_par:nouveauStatut==="en_attente"?null:adminUserId
    };
 
-   const {error} = await db
+   const {error}=await db
     .from("demandes")
     .update(changes)
     .eq("id",d.id);
 
    if(error){
-    alert("Erreur : " + error.message);
+    alert("Erreur : "+error.message);
    }else{
     alert("Décision de mise en relation enregistrée.");
     await loadDemandes();
    }
 
-   authorize.disabled = !proApproved || d.statut_mise_en_relation === "autorisee";
-   refuse.disabled = d.statut_mise_en_relation === "refusee";
-   reset.disabled = !d.statut_mise_en_relation || d.statut_mise_en_relation === "en_attente";
+   authorize.disabled=!proApproved || d.statut_mise_en_relation==="autorisee";
+   refuse.disabled=d.statut_mise_en_relation==="refusee";
+   reset.disabled=!d.statut_mise_en_relation || d.statut_mise_en_relation==="en_attente";
   }
 
-  authorize.onclick = ()=>decisionMiseEnRelation("autorisee");
-  refuse.onclick = ()=>decisionMiseEnRelation("refusee");
-  reset.onclick = ()=>decisionMiseEnRelation("en_attente");
+  authorize.onclick=()=>decisionMiseEnRelation("autorisee");
+  refuse.onclick=()=>decisionMiseEnRelation("refusee");
+  reset.onclick=()=>decisionMiseEnRelation("en_attente");
 
   card.appendChild(authorize);
   card.appendChild(refuse);
   card.appendChild(reset);
-  card.appendChild(document.createElement("hr"));
 
-  const progressTitle = document.createElement("h3");
-  progressTitle.textContent = "Suivi de la demande";
+  const separator=document.createElement("hr");
+  card.appendChild(separator);
+
+  const progressTitle=document.createElement("h3");
+  progressTitle.textContent="Suivi de la demande";
   card.appendChild(progressTitle);
 
-  const progress = document.createElement("select");
+  const progress=document.createElement("select");
   [
    ["nouvelle","Nouvelle"],
    ["contactée","Contactée"],
@@ -795,68 +793,67 @@ async function loadDemandes(){
    ["terminée","Terminée"],
    ["annulée","Annulée"]
   ].forEach(([value,label])=>{
-   const option = document.createElement("option");
-   option.value = value;
-   option.textContent = label;
+   const option=document.createElement("option");
+   option.value=value;
+   option.textContent=label;
    progress.appendChild(option);
   });
-  progress.value = d.statut || "nouvelle";
+  progress.value=d.statut || "nouvelle";
   card.appendChild(progress);
 
-  const saveProgress = document.createElement("button");
-  saveProgress.className = "primary";
-  saveProgress.textContent = "Enregistrer le suivi";
+  const saveProgress=document.createElement("button");
+  saveProgress.className="primary";
+  saveProgress.textContent="Enregistrer le suivi";
 
-  saveProgress.onclick = async()=>{
-   saveProgress.disabled = true;
-   const {error} = await db
+  saveProgress.onclick=async()=>{
+   saveProgress.disabled=true;
+   const {error}=await db
     .from("demandes")
     .update({statut:progress.value})
     .eq("id",d.id);
 
    if(error){
-    alert("Erreur : " + error.message);
+    alert("Erreur : "+error.message);
    }else{
     alert("Statut de suivi mis à jour.");
     await loadDemandes();
    }
-   saveProgress.disabled = false;
+   saveProgress.disabled=false;
   };
   card.appendChild(saveProgress);
   area.appendChild(card);
  });
 }
 
-/* CONNEXION ADMINISTRATEUR */
+/* CONNEXION */
 document.getElementById("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
-
- const btn = document.getElementById("loginBtn");
- btn.disabled = true;
- btn.textContent = "Connexion en cours...";
+ const btn=document.getElementById("loginBtn");
+ btn.disabled=true;
+ btn.textContent="Connexion en cours...";
  afficherMessage("");
 
- const {error} = await db.auth.signInWithPassword({
+ const {error}=await db.auth.signInWithPassword({
   email:document.getElementById("email").value.trim(),
   password:document.getElementById("password").value
  });
 
  if(error){
-  afficherMessage("Erreur de connexion : " + error.message,true);
-  btn.disabled = false;
-  btn.textContent = "Se connecter →";
+  afficherMessage("Erreur de connexion : "+error.message,true);
+  btn.disabled=false;
+  btn.textContent="Se connecter →";
   return;
  }
 
  await openDashboard();
- btn.disabled = false;
- btn.textContent = "Se connecter →";
+ btn.disabled=false;
+ btn.textContent="Se connecter →";
 });
 
 /* DECONNEXION */
-document.getElementById("logoutBtn").onclick = async()=>{
+document.getElementById("logoutBtn").onclick=async()=>{
  await db.auth.signOut();
- adminUserId = null;
+ adminUserId=null;
  dashboard.classList.add("hidden");
  login.classList.remove("hidden");
  document.getElementById("loginForm").reset();
@@ -864,24 +861,21 @@ document.getElementById("logoutBtn").onclick = async()=>{
 };
 
 /* ACTUALISATION */
-document.getElementById("refreshBtn").onclick = async()=>{
+document.getElementById("refreshBtn").onclick=async()=>{
  await loadProfessionals();
  await loadDemandes();
- await loadPayments();
 };
+document.getElementById("refreshDemandesBtn").onclick=loadDemandes;
 
-document.getElementById("refreshDemandesBtn").onclick = loadDemandes;
-document.getElementById("refreshPaymentsBtn").onclick = loadPayments;
-document.getElementById("paymentFilter").onchange = afficherPaiements;
-
-/* VERIFICATION DE LA SESSION */
+/* VERIFICATION SESSION */
 db.auth.getSession().then(({data,error})=>{
  if(error){
-  afficherMessage("Impossible de vérifier la session : " + error.message,true);
+  afficherMessage("Impossible de vérifier la session.",true);
   return;
  }
- if(data.session) openDashboard();
+ if(data.session)openDashboard();
 });
 </script>
+
 </body>
 </html>
