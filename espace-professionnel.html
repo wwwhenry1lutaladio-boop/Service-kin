@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,137 +9,65 @@
 
 <style>
 :root{
- --navy:#071b35;
- --blue:#0d3565;
- --blue2:#14569a;
- --gold:#f5bd35;
- --bg:#f3f6fb;
- --white:#fff;
- --text:#18283e;
- --muted:#718096;
- --line:#e5ebf3;
- --green:#087b55;
- --red:#c83e43;
+ --navy:#071b35;--blue:#0d3565;--blue2:#14569a;--gold:#f5bd35;
+ --bg:#f3f6fb;--white:#fff;--text:#18283e;--muted:#718096;
+ --line:#e5ebf3;--green:#087b55;--red:#c83e43;
  --shadow:0 12px 35px rgba(12,37,68,.07);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:var(--bg);
- color:var(--text);
-}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 .hidden{display:none!important}
 button,input,textarea,select{font:inherit}
 button{
- width:100%;
- padding:13px 16px;
- border:0;
- border-radius:10px;
- background:var(--gold);
- color:var(--navy);
- font-weight:800;
- cursor:pointer;
- transition:.2s;
+ width:100%;padding:13px 16px;border:0;border-radius:10px;
+ background:var(--gold);color:var(--navy);font-weight:800;
+ cursor:pointer;transition:.2s
 }
 button:hover{filter:brightness(.96);transform:translateY(-1px)}
 button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .primary{background:var(--blue);color:white}
 .secondary{background:#263d59;color:white}
 .danger{background:var(--red);color:white}
-.text-button{
- background:transparent;
- color:var(--blue);
- text-decoration:underline;
- padding:9px;
-}
+.text-button{background:transparent;color:var(--blue);text-decoration:underline;padding:9px}
 input,textarea,select{
- display:block;
- width:100%;
- padding:14px;
- margin:9px 0;
- border:1px solid #dce4ef;
- border-radius:10px;
- background:#fff;
- color:var(--text);
- font-size:14px;
+ display:block;width:100%;padding:14px;margin:9px 0;
+ border:1px solid #dce4ef;border-radius:10px;background:#fff;
+ color:var(--text);font-size:14px
 }
-input:focus,textarea:focus,select:focus{
- outline:2px solid #b9d2f0;
- border-color:var(--blue2);
-}
+input:focus,textarea:focus,select:focus{outline:2px solid #b9d2f0;border-color:var(--blue2)}
 textarea{min-height:105px;resize:vertical}
 main{max-width:1050px;margin:auto;padding:25px 18px 55px}
 header{
- background:
- radial-gradient(circle at 90% 0%,#285d94 0,transparent 35%),
+ background:radial-gradient(circle at 90% 0%,#285d94 0,transparent 35%),
  linear-gradient(115deg,#06172e,#104b83);
- color:white;
- padding:27px;
- border-radius:20px;
- margin-bottom:23px;
- box-shadow:var(--shadow);
- position:relative;
- overflow:hidden;
+ color:white;padding:27px;border-radius:20px;margin-bottom:23px;
+ box-shadow:var(--shadow);position:relative;overflow:hidden
 }
 .brand{display:flex;align-items:center;gap:14px}
 .logo{
- width:52px;height:52px;
- display:grid;place-items:center;
- background:var(--gold);
- color:var(--navy);
- border-radius:15px;
- font-size:29px;
- font-weight:900;
+ width:52px;height:52px;display:grid;place-items:center;
+ background:var(--gold);color:var(--navy);border-radius:15px;
+ font-size:29px;font-weight:900
 }
 header h1{margin:0;font-size:27px;letter-spacing:-1px}
 header h1 span{color:var(--gold)}
 header p{margin:7px 0 0;color:#d2e1f2;font-size:14px;line-height:1.5}
 .header-tag{
- display:inline-block;
- margin-top:20px;
- padding:8px 12px;
- border:1px solid #ffffff40;
- border-radius:30px;
- background:#ffffff12;
- color:#fff;
- font-size:12px;
+ display:inline-block;margin-top:20px;padding:8px 12px;
+ border:1px solid #ffffff40;border-radius:30px;background:#ffffff12;
+ color:#fff;font-size:12px
 }
-
-/* BOUTON DE RETOUR À L'ACCUEIL */
 .home-link{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- gap:8px;
- width:auto;
- max-width:100%;
- margin-top:20px;
- padding:11px 16px;
- border:1px solid #ffffff65;
- border-radius:10px;
- background:#ffffff14;
- color:#fff;
- font-size:13px;
- font-weight:800;
- text-decoration:none;
- transition:.2s;
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ width:auto;max-width:100%;margin-top:20px;padding:11px 16px;
+ border:1px solid #ffffff65;border-radius:10px;background:#ffffff14;
+ color:#fff;font-size:13px;font-weight:800;text-decoration:none;transition:.2s
 }
-.home-link:hover{
- background:var(--gold);
- border-color:var(--gold);
- color:var(--navy);
- transform:translateY(-1px);
-}
-
+.home-link:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:translateY(-1px)}
 .card{
- background:white;
- padding:24px;
- border:1px solid var(--line);
- border-radius:18px;
- margin-bottom:19px;
- box-shadow:var(--shadow);
+ background:white;padding:24px;border:1px solid var(--line);
+ border-radius:18px;margin-bottom:19px;box-shadow:var(--shadow)
 }
 h2{color:var(--navy);font-size:22px;margin:0 0 12px;letter-spacing:-.4px}
 h3{color:var(--navy);font-size:17px}
@@ -149,110 +76,78 @@ h3{color:var(--navy);font-size:17px}
 .tabs button{flex:1}
 .tabs button:not(.secondary){background:var(--gold);color:var(--navy)}
 .tabs .secondary{background:#eaf0f7;color:var(--blue)}
-.section-top{
- padding-bottom:17px;
- border-bottom:1px solid var(--line);
- margin-bottom:18px;
-}
+.section-top{padding-bottom:17px;border-bottom:1px solid var(--line);margin-bottom:18px}
 .section-kicker{
- color:#a8790b;
- font-size:11px;
- letter-spacing:1.7px;
- font-weight:900;
- text-transform:uppercase;
- margin-bottom:8px;
+ color:#a8790b;font-size:11px;letter-spacing:1.7px;
+ font-weight:900;text-transform:uppercase;margin-bottom:8px
 }
 .profile-banner{
  background:linear-gradient(120deg,#0a2b53,#14518a);
- border-radius:16px;
- padding:20px;
- color:white;
- margin-bottom:18px;
+ border-radius:16px;padding:20px;color:white;margin-bottom:18px
 }
 .profile-banner h2{color:white;margin-bottom:7px}
 .profile-banner p{color:#d4e4f5;margin:0;font-size:14px}
 .profile-avatar{
- width:48px;height:48px;
- display:grid;place-items:center;
- background:#ffffff1c;
- border:1px solid #ffffff35;
- border-radius:14px;
- font-size:24px;
- margin-bottom:13px;
+ width:48px;height:48px;display:grid;place-items:center;
+ background:#ffffff1c;border:1px solid #ffffff35;border-radius:14px;
+ font-size:24px;margin-bottom:13px
 }
 .status{
- display:inline-block;
- padding:7px 11px;
- border-radius:30px;
- font-size:12px;
- font-weight:800;
- background:#e9edf0;
- margin:5px 0;
+ display:inline-block;padding:7px 11px;border-radius:30px;
+ font-size:12px;font-weight:800;background:#e9edf0;margin:5px 0
 }
-.status.approuve,.status.approuvee,.status.autorisee{
- background:#d9f5e3;color:#176536;
+.status.approuve,.status.approuvee,.status.autorisee,.status.valide{
+ background:#d9f5e3;color:#176536
 }
 .status.en_attente{background:#fff1ce;color:#805900}
-.status.refuse,.status.refusee{background:#ffe0e0;color:#9c2020}
-.message{
- padding:13px 15px;
- border-radius:11px;
- margin:12px 0;
- font-size:13px;
- line-height:1.6;
-}
+.status.refuse,.status.refusee,.status.expire{background:#ffe0e0;color:#9c2020}
+.message{padding:13px 15px;border-radius:11px;margin:12px 0;font-size:13px;line-height:1.6}
 .info{background:#e7f1ff;color:#174a82}
 .success{background:#e5f7ec;color:#176536}
 .error{background:#ffebeb;color:#9c2020}
 .photo,.request{
- padding:16px;
- background:#f7f9fc;
- border:1px solid var(--line);
- border-radius:13px;
- margin:12px 0;
+ padding:16px;background:#f7f9fc;border:1px solid var(--line);
+ border-radius:13px;margin:12px 0
 }
-.photo img{
- width:100%;
- max-height:280px;
- object-fit:cover;
- border-radius:10px;
- margin-top:12px;
-}
+.photo img{width:100%;max-height:280px;object-fit:cover;border-radius:10px;margin-top:12px}
 #compteur{
- display:inline-block;
- padding:8px 12px;
- background:#fff4d7;
- border-radius:30px;
- color:#805900;
- font-size:12px;
- font-weight:800;
+ display:inline-block;padding:8px 12px;background:#fff4d7;
+ border-radius:30px;color:#805900;font-size:12px;font-weight:800
 }
 .empty{
- text-align:center;
- padding:24px;
- border:1px dashed #d9e2ee;
- border-radius:12px;
- color:var(--muted);
- background:#f8fafc;
+ text-align:center;padding:24px;border:1px dashed #d9e2ee;
+ border-radius:12px;color:var(--muted);background:#f8fafc
 }
 .section-icon{
- display:inline-grid;
- place-items:center;
- width:38px;height:38px;
- background:#fff3d3;
- border-radius:12px;
- margin-right:8px;
- vertical-align:middle;
+ display:inline-grid;place-items:center;width:38px;height:38px;
+ background:#fff3d3;border-radius:12px;margin-right:8px;vertical-align:middle
 }
-footer{
- background:var(--navy);
- color:white;
- padding:25px 15px;
- text-align:center;
- font-size:13px;
+.plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.plan-card{
+ border:1px solid var(--line);border-radius:14px;padding:17px;
+ background:#fbfcfe;display:flex;flex-direction:column;gap:9px
 }
+.plan-card.featured{border:2px solid var(--gold);background:#fffaf0}
+.plan-card h3{margin:0}
+.plan-price{font-size:25px;font-weight:900;color:var(--navy)}
+.plan-price small{font-size:12px;font-weight:500;color:var(--muted)}
+.plan-card ul{padding-left:18px;margin:4px 0 10px;font-size:13px;line-height:1.8;flex:1}
+.plan-card button{margin-top:auto}
+.subscription-summary{
+ background:#f7f9fc;border:1px solid var(--line);
+ border-radius:13px;padding:16px;margin:14px 0
+}
+.payment-item{
+ padding:14px;background:#f7f9fc;border:1px solid var(--line);
+ border-radius:12px;margin:10px 0;font-size:13px;line-height:1.7
+}
+.payment-item strong{color:var(--navy)}
+footer{background:var(--navy);color:white;padding:25px 15px;text-align:center;font-size:13px}
 footer strong{color:var(--gold)}
 footer p{color:#b9cbe0}
+@media(max-width:700px){
+ .plans-grid{grid-template-columns:1fr}
+}
 @media(max-width:600px){
  main{padding:12px 10px 35px}
  header{padding:21px 18px;border-radius:15px}
@@ -277,11 +172,7 @@ footer p{color:#b9cbe0}
    <p>Votre activité professionnelle, au même endroit.</p>
   </div>
  </div>
-
- <a class="home-link" href="./index.html">
-  ← Retour à l’accueil
- </a>
-
+ <a class="home-link" href="./index.html">← Retour à l’accueil</a>
  <div class="header-tag">👷 ESPACE PROFESSIONNEL</div>
 </header>
 
@@ -358,6 +249,97 @@ footer p{color:#b9cbe0}
   </div>
  </div>
 
+ <!-- ABONNEMENTS SERVICE KIN -->
+ <div id="zoneAbonnement" class="card">
+  <div class="section-top">
+   <div class="section-kicker">Développez votre visibilité</div>
+   <h2><span class="section-icon">⭐</span>Mon abonnement SERVICE KIN</h2>
+   <p class="muted">Choisissez le forfait adapté à votre activité professionnelle.</p>
+  </div>
+
+  <div id="resumeAbonnement" class="subscription-summary">
+   Chargement de votre abonnement...
+  </div>
+
+  <div class="plans-grid">
+   <div class="plan-card">
+    <h3>Gratuit</h3>
+    <div class="plan-price">0 $</div>
+    <p class="muted">Pour commencer sur SERVICE KIN.</p>
+    <ul>
+     <li>Profil professionnel</li>
+     <li>Jusqu'à 4 photos</li>
+     <li>Publication après approbation</li>
+    </ul>
+    <button type="button" class="secondary" disabled>Forfait de base</button>
+   </div>
+
+   <div class="plan-card featured">
+    <h3>Premium Pro</h3>
+    <div class="plan-price">5 $ <small>/ 30 jours</small></div>
+    <p class="muted">Pour développer votre visibilité.</p>
+    <ul>
+     <li>Meilleure visibilité dans la recherche</li>
+     <li>Badge Premium Pro</li>
+     <li>Jusqu'à 10 photos</li>
+     <li>Mise en avant du profil</li>
+    </ul>
+    <button type="button" onclick="choisirForfait('premium_pro')">Choisir Premium Pro</button>
+   </div>
+
+   <div class="plan-card">
+    <h3>Premium Pro Plus</h3>
+    <div class="plan-price">10 $ <small>/ 30 jours</small></div>
+    <p class="muted">Pour une visibilité renforcée.</p>
+    <ul>
+     <li>Visibilité prioritaire</li>
+     <li>Badge Premium Pro Plus</li>
+     <li>Jusqu'à 20 photos</li>
+     <li>Mise en avant renforcée</li>
+     <li>Espaces promotionnels prioritaires</li>
+    </ul>
+    <button type="button" class="primary" onclick="choisirForfait('premium_pro_plus')">Choisir Premium Pro Plus</button>
+   </div>
+  </div>
+
+  <div id="formulairePaiement" class="hidden" style="margin-top:25px">
+   <div class="section-top">
+    <h3>Demande de paiement</h3>
+    <p class="muted">Sélectionnez votre opérateur Mobile Money et indiquez la référence de votre transaction.</p>
+   </div>
+
+   <div id="resumeForfaitChoisi" class="message info"></div>
+
+   <label for="operateurPaiement"><strong>Opérateur Mobile Money</strong></label>
+   <select id="operateurPaiement">
+    <option value="">Choisir un opérateur</option>
+    <option value="mpesa">M-Pesa (Vodacom)</option>
+    <option value="airtel_money">Airtel Money</option>
+    <option value="orange_money">Orange Money</option>
+   </select>
+
+   <label for="referencePaiement"><strong>Référence de la transaction</strong></label>
+   <input id="referencePaiement" type="text" maxlength="100" placeholder="Saisir la référence reçue après paiement">
+
+   <p class="muted">
+    Cette demande sera transmise à l'administrateur pour vérification.
+    N'indique jamais ton code PIN Mobile Money ni ton mot de passe.
+    Ce formulaire n'effectue pas encore de paiement automatique.
+   </p>
+
+   <button id="btnSoumettrePaiement" type="button" onclick="soumettrePaiement()">Envoyer ma demande de validation</button>
+   <button type="button" class="text-button" onclick="annulerPaiement()">Annuler</button>
+   <div id="messagePaiement" aria-live="polite"></div>
+  </div>
+
+  <div class="section-top" style="margin-top:25px">
+   <h3>Historique de mes paiements</h3>
+   <p class="muted">Consultez les demandes de paiement et leur état de validation.</p>
+  </div>
+  <button type="button" class="secondary" onclick="chargerPaiements()">↻ Actualiser l'historique</button>
+  <div id="historiquePaiements"></div>
+ </div>
+
  <div id="zonePhotos" class="card hidden">
   <div class="section-top">
    <div class="section-kicker">Portfolio professionnel</div>
@@ -365,7 +347,7 @@ footer p{color:#b9cbe0}
    <p class="muted">Présentez vos travaux aux futurs clients avec des photos de qualité.</p>
   </div>
   <p id="compteur"></p>
-  <p class="muted">Formats acceptés : JPG, PNG et WEBP. Maximum 5 Mo par photo et 4 photos au total.</p>
+  <p id="texteQuotaPhotos" class="muted">Formats acceptés : JPG, PNG et WEBP. Maximum 5 Mo par photo.</p>
   <input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
   <textarea id="description" maxlength="500" placeholder="Décrivez vos réalisations"></textarea>
   <button id="btnEnvoi" type="button" onclick="envoyerPhotos()">Envoyer mes photos</button>
@@ -398,7 +380,7 @@ footer p{color:#b9cbe0}
 
 <script>
 const SUPABASE_URL = "https://ikhjunfdqjnhonxisjeh.supabase.co";
-const SUPABASE_KEY = "sb_publishable_afY2FCUMd8FevvoqJv9Jrg_AvGeY0hE";
+const SUPABASE_KEY = "sb_publishable_afY2FCUMd8FevvoqJv9J9Jrg_AvGeY0hE";
 
 const URL_ESPACE = "https://wwwhenry1lutaladio-boop.github.io/Service-kin/espace-professionnel.html";
 
@@ -410,6 +392,10 @@ let photosEnCours = false;
 let inscriptionEnCours = false;
 let chargementEspace = false;
 let reinitialisationEnCours = false;
+
+let forfaitChoisi = null;
+let quotaPhotos = 4;
+let paiementEnCours = false;
 
 const $ = id => document.getElementById(id);
 
@@ -451,7 +437,297 @@ function statutTexte(statut) {
   return valeurs[statut] || statut || "Non défini";
 }
 
+/* OUTILS ABONNEMENTS */
+
+function obtenirForfaitActif(data = professionnel) {
+  if (!data) return "gratuit";
+
+  const fin = data.date_fin_abonnement
+    ? new Date(data.date_fin_abonnement)
+    : null;
+
+  const abonnementValide =
+    data.statut_abonnement === "actif" &&
+    fin &&
+    !Number.isNaN(fin.getTime()) &&
+    fin.getTime() > Date.now();
+
+  return abonnementValide ? data.plan : "gratuit";
+}
+
+function obtenirQuotaPhotos() {
+  const plan = obtenirForfaitActif();
+
+  if (plan === "premium_pro_plus") return 20;
+  if (plan === "premium_pro") return 10;
+
+  return 4;
+}
+
+function nomForfait(plan) {
+  const noms = {
+    gratuit: "Gratuit",
+    premium_pro: "Premium Pro",
+    premium_pro_plus: "Premium Pro Plus"
+  };
+
+  return noms[plan] || "Gratuit";
+}
+
+function montantForfait(plan) {
+  return plan === "premium_pro_plus" ? 10 : 5;
+}
+
+function dateLisible(date) {
+  if (!date) return "Non définie";
+
+  const valeur = new Date(date);
+
+  if (Number.isNaN(valeur.getTime())) return "Non définie";
+
+  return valeur.toLocaleDateString("fr-FR", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  });
+}
+
+function afficherResumeAbonnement() {
+  if (!professionnel) return;
+
+  const planActif = obtenirForfaitActif();
+  const fin = professionnel.date_fin_abonnement;
+
+  quotaPhotos = obtenirQuotaPhotos();
+
+  let texte = "";
+
+  if (planActif === "gratuit") {
+    texte =
+      "<strong>Forfait actuel : Gratuit</strong><br>" +
+      "Quota de photos : 4 maximum.<br>" +
+      "Choisis un forfait Premium pour bénéficier de fonctionnalités supplémentaires.";
+
+    if (
+      professionnel.statut_abonnement === "actif" &&
+      fin &&
+      new Date(fin).getTime() <= Date.now()
+    ) {
+      texte += "<br><span class='status expire'>Abonnement expiré</span>";
+    }
+  } else {
+    texte =
+      "<strong>Forfait actuel : " + nomForfait(planActif) + "</strong><br>" +
+      "Statut : <span class='status approuve'>Actif</span><br>" +
+      "Fin de l'abonnement : " + dateLisible(fin) + "<br>" +
+      "Quota de photos : " + quotaPhotos + " maximum.";
+  }
+
+  $("resumeAbonnement").innerHTML = texte;
+
+  if ($("compteur")) {
+    $("texteQuotaPhotos").textContent =
+      "Formats acceptés : JPG, PNG et WEBP. Maximum 5 Mo par photo. Quota de ton forfait : " +
+      quotaPhotos + " photos.";
+  }
+}
+
+function choisirForfait(plan) {
+  if (!professionnel) return;
+
+  if (professionnel.statut !== "approuve") {
+    alert("Ton compte doit être approuvé avant de pouvoir demander un abonnement.");
+    return;
+  }
+
+  if (!["premium_pro", "premium_pro_plus"].includes(plan)) return;
+
+  forfaitChoisi = plan;
+
+  const prix = montantForfait(plan);
+
+  $("resumeForfaitChoisi").textContent =
+    "Forfait choisi : " + nomForfait(plan) +
+    " — Montant : " + prix + " USD pour 30 jours.";
+
+  $("operateurPaiement").value = "";
+  $("referencePaiement").value = "";
+  $("messagePaiement").textContent = "";
+
+  $("formulairePaiement").classList.remove("hidden");
+  $("formulairePaiement").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function annulerPaiement() {
+  forfaitChoisi = null;
+  $("formulairePaiement").classList.add("hidden");
+  $("messagePaiement").textContent = "";
+}
+
+/* ENVOYER UNE DEMANDE DE PAIEMENT */
+
+async function soumettrePaiement() {
+  if (paiementEnCours) return;
+
+  if (!professionnel || !utilisateur) {
+    afficherMessage("messagePaiement", "Connecte-toi pour continuer.", "error");
+    return;
+  }
+
+  if (professionnel.statut !== "approuve") {
+    afficherMessage("messagePaiement", "Ton compte doit être approuvé.", "error");
+    return;
+  }
+
+  if (!forfaitChoisi) {
+    afficherMessage("messagePaiement", "Choisis d'abord un forfait.", "error");
+    return;
+  }
+
+  const operateur = $("operateurPaiement").value;
+  const reference = $("referencePaiement").value.trim();
+
+  if (!operateur) {
+    afficherMessage("messagePaiement", "Sélectionne ton opérateur Mobile Money.", "error");
+    return;
+  }
+
+  if (!reference) {
+    afficherMessage("messagePaiement", "Saisis la référence de ta transaction.", "error");
+    return;
+  }
+
+  if (reference.length < 4) {
+    afficherMessage("messagePaiement", "Vérifie la référence de ta transaction.", "error");
+    return;
+  }
+
+  paiementEnCours = true;
+  $("btnSoumettrePaiement").disabled = true;
+  $("btnSoumettrePaiement").textContent = "Envoi en cours...";
+
+  try {
+    const { data, error } = await db
+      .from("paiements_professionnels")
+      .insert({
+        professionnel_id: professionnel.id,
+        plan: forfaitChoisi,
+        moyen_paiement: operateur,
+        reference_transaction: reference
+      })
+      .select("id, plan, montant, devise, moyen_paiement, reference_transaction, statut, date_soumission, created_at")
+      .single();
+
+    if (error) throw error;
+
+    afficherMessage(
+      "messagePaiement",
+      "Ta demande a été enregistrée. Elle est en attente de vérification par l'administrateur. Ton forfait ne sera activé qu'après validation.",
+      "success"
+    );
+
+    $("referencePaiement").value = "";
+
+    await chargerPaiements();
+
+  } catch (error) {
+    console.error("Erreur demande de paiement :", error);
+
+    afficherMessage(
+      "messagePaiement",
+      "Impossible d'enregistrer la demande : " + error.message,
+      "error"
+    );
+  } finally {
+    paiementEnCours = false;
+    $("btnSoumettrePaiement").disabled = false;
+    $("btnSoumettrePaiement").textContent = "Envoyer ma demande de validation";
+  }
+}
+
+/* HISTORIQUE DES PAIEMENTS */
+
+async function chargerPaiements() {
+  if (!professionnel) return;
+
+  const liste = $("historiquePaiements");
+  liste.textContent = "Chargement de l'historique...";
+
+  try {
+    const { data, error } = await db
+      .from("paiements_professionnels")
+      .select("id, plan, montant, devise, moyen_paiement, reference_transaction, statut, date_soumission, date_validation, created_at")
+      .eq("professionnel_id", professionnel.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    liste.replaceChildren();
+
+    if (!data || !data.length) {
+      liste.innerHTML = "<div class='empty'>Aucune demande de paiement pour le moment.</div>";
+      return;
+    }
+
+    const operateurs = {
+      mpesa: "M-Pesa",
+      airtel_money: "Airtel Money",
+      orange_money: "Orange Money"
+    };
+
+    const statuts = {
+      en_attente: "En attente de vérification",
+      valide: "Paiement validé",
+      refuse: "Paiement refusé"
+    };
+
+    for (const paiement of data) {
+      const bloc = document.createElement("div");
+      bloc.className = "payment-item";
+
+      const titre = document.createElement("strong");
+      titre.textContent = nomForfait(paiement.plan);
+
+      const montant = document.createElement("div");
+      montant.textContent =
+        "Montant : " + paiement.montant + " " + (paiement.devise || "USD");
+
+      const operateur = document.createElement("div");
+      operateur.textContent =
+        "Opérateur : " + (operateurs[paiement.moyen_paiement] || paiement.moyen_paiement);
+
+      const reference = document.createElement("div");
+      reference.textContent =
+        "Référence : " + (paiement.reference_transaction || "Non renseignée");
+
+      const date = document.createElement("div");
+      date.textContent =
+        "Date de demande : " + dateLisible(paiement.date_soumission || paiement.created_at);
+
+      const statut = document.createElement("span");
+      statut.className = "status " + (paiement.statut || "");
+      statut.textContent = statuts[paiement.statut] || paiement.statut || "Non défini";
+
+      bloc.append(titre, montant, operateur, reference, date, statut);
+
+      if (paiement.date_validation) {
+        const validation = document.createElement("div");
+        validation.textContent =
+          "Date de validation : " + dateLisible(paiement.date_validation);
+        bloc.append(validation);
+      }
+
+      liste.append(bloc);
+    }
+
+  } catch (error) {
+    console.error("Erreur historique paiements :", error);
+    liste.textContent = "Impossible de charger l'historique : " + error.message;
+  }
+}
+
 /* INSCRIPTION PROFESSIONNELLE */
+
 async function inscrire() {
   if (inscriptionEnCours) return;
 
@@ -521,6 +797,7 @@ async function inscrire() {
 }
 
 /* DEMANDER UN LIEN DE RÉINITIALISATION */
+
 async function demanderReinitialisation() {
   const email = $("emailConnexion").value.trim().toLowerCase();
 
@@ -557,6 +834,7 @@ async function demanderReinitialisation() {
 }
 
 /* ENREGISTRER LE NOUVEAU MOT DE PASSE */
+
 async function enregistrerNouveauMotDePasse() {
   if (reinitialisationEnCours) return;
 
@@ -624,6 +902,7 @@ async function enregistrerNouveauMotDePasse() {
 }
 
 /* CONNEXION */
+
 async function connecter() {
   const email = $("emailConnexion").value.trim().toLowerCase();
   const password = $("passwordConnexion").value;
@@ -648,6 +927,7 @@ async function connecter() {
 }
 
 /* CHARGEMENT DU PROFIL */
+
 async function chargerEspace() {
   if (chargementEspace) return;
   chargementEspace = true;
@@ -664,7 +944,7 @@ async function chargerEspace() {
 
     const { data, error } = await db
       .from("professionnels")
-      .select("id, nom, metier, quartier, telephone, services, statut")
+      .select("id, nom, metier, quartier, telephone, services, statut, plan, statut_abonnement, date_debut_abonnement, date_fin_abonnement")
       .eq("user_id", user.id)
       .maybeSingle();
 
@@ -701,10 +981,15 @@ async function chargerEspace() {
     $("editionProfil").classList.toggle("hidden", !approuve);
     $("zonePhotos").classList.toggle("hidden", !approuve);
 
+    afficherResumeAbonnement();
+
+    // L'historique et le forfait sont accessibles dès que le profil existe.
+    await chargerPaiements();
+
     if (approuve) {
       afficherMessage(
         "messageStatut",
-        "Ton compte est approuvé. Tu peux gérer ton profil et tes réalisations.",
+        "Ton compte est approuvé. Tu peux gérer ton profil, tes abonnements et tes réalisations.",
         "success"
       );
       await chargerPhotos();
@@ -736,6 +1021,7 @@ async function chargerEspace() {
 }
 
 /* MODIFICATION DU PROFIL */
+
 async function modifierProfil() {
   if (!professionnel || professionnel.statut !== "approuve") return;
 
@@ -769,6 +1055,7 @@ async function modifierProfil() {
 }
 
 /* CHARGEMENT DES PHOTOS */
+
 async function chargerPhotos() {
   if (!professionnel || professionnel.statut !== "approuve") return;
 
@@ -789,7 +1076,14 @@ async function chargerPhotos() {
   const photos = data || [];
   const actives = photos.filter(p => p.statut !== "refusee").length;
 
-  $("compteur").textContent = "Photos enregistrées : " + actives + " / 4";
+  quotaPhotos = obtenirQuotaPhotos();
+
+  $("compteur").textContent =
+    "Photos enregistrées : " + actives + " / " + quotaPhotos;
+
+  $("texteQuotaPhotos").textContent =
+    "Formats acceptés : JPG, PNG et WEBP. Maximum 5 Mo par photo. Quota de ton forfait : " +
+    quotaPhotos + " photos.";
 
   liste.replaceChildren();
 
@@ -829,7 +1123,8 @@ async function chargerPhotos() {
   }
 }
 
-/* ENVOI DES PHOTOS : PROFESSIONNELS APPROUVÉS UNIQUEMENT */
+/* ENVOI DES PHOTOS : QUOTA SELON LE FORFAIT */
+
 async function envoyerPhotos() {
   if (photosEnCours || !professionnel || professionnel.statut !== "approuve") return;
 
@@ -872,17 +1167,22 @@ async function envoyerPhotos() {
       throw new Error("Lecture des réalisations impossible : " + erreurLecture.message);
     }
 
-    if ((existantes || []).length + fichiers.length > 4) {
+    quotaPhotos = obtenirQuotaPhotos();
+
+    const nombreExistant = (existantes || []).length;
+    const placesRestantes = Math.max(0, quotaPhotos - nombreExistant);
+
+    if (nombreExistant + fichiers.length > quotaPhotos) {
       throw new Error(
-        "Maximum 4 photos. Il te reste " +
-        Math.max(0, 4 - (existantes || []).length) + " place(s)."
+        "La limite de ton forfait est de " + quotaPhotos +
+        " photos. Il te reste " + placesRestantes + " place(s). " +
+        "Choisis un forfait supérieur pour augmenter ton quota."
       );
     }
 
     for (const fichier of fichiers) {
       const extension = fichier.name.split(".").pop().toLowerCase();
 
-      // Le premier dossier correspond à l'ID du professionnel.
       const identifiantFichier = (
         window.crypto && typeof window.crypto.randomUUID === "function"
       )
@@ -969,6 +1269,7 @@ async function envoyerPhotos() {
 }
 
 /* DEMANDES CLIENTS */
+
 async function chargerDemandes() {
   if (!professionnel || professionnel.statut !== "approuve") return;
 
@@ -1014,11 +1315,14 @@ async function chargerDemandes() {
 }
 
 /* DÉCONNEXION */
+
 async function deconnecter() {
   await db.auth.signOut();
 
   utilisateur = null;
   professionnel = null;
+  forfaitChoisi = null;
+  quotaPhotos = 4;
 
   $("espace").classList.add("hidden");
   $("authSection").classList.remove("hidden");
@@ -1028,6 +1332,7 @@ async function deconnecter() {
 }
 
 /* ÉVÉNEMENTS AUTHENTIFICATION */
+
 db.auth.onAuthStateChange((event, session) => {
   if (event === "PASSWORD_RECOVERY") {
     afficherFormulaireReinitialisation();
@@ -1036,12 +1341,14 @@ db.auth.onAuthStateChange((event, session) => {
   if (event === "SIGNED_OUT") {
     utilisateur = null;
     professionnel = null;
+    forfaitChoisi = null;
     $("espace").classList.add("hidden");
     $("authSection").classList.remove("hidden");
   }
 });
 
 /* SESSION EXISTANTE ET LIEN DE RÉCUPÉRATION */
+
 (async function initialiser() {
   const hash = window.location.hash;
   const params = new URLSearchParams(window.location.search);
